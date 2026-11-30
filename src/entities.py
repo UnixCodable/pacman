@@ -9,7 +9,7 @@ class Player:
     def __init__(self, start: Coordinate) -> None:
         """Place the player on a start cell, standing still."""
         self.start = start
-        self.x, self.y = start
+        self.x, self.y = (float(start[0]), float(start[1]))
         self.direction: Direction | None = None
         self.desired: Direction | None = None
 
@@ -20,7 +20,7 @@ class Player:
 
     def reset(self) -> None:
         """Return to the start cell and forget all movement."""
-        self.x, self.y = self.start
+        self.x, self.y = (float(self.start[0]), float(self.start[1]))
         self.direction = None
         self.desired = None
 
@@ -39,8 +39,8 @@ class Player:
         # 1. Reach the target cell.
         if (self.direction is not None
                 and maze.can_move(self.x, self.y, self.direction)):
-            self.x += self.direction.dx
-            self.y += self.direction.dy
+            self.x = self.direction.dx
+            self.y = self.direction.dy
             moved = True
 
         # 2. Choose the next direction from the new cell.

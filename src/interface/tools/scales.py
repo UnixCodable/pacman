@@ -19,6 +19,11 @@ class Scaling:
         y /= 100
         return (int(width * x), int(height * y))
 
+    def pos_height(self, y: float) -> tuple[int, int]:
+        height = self._surface.get_height()
+        y /= 100
+        return int(height * y)
+
     def text(self, scale: float) -> int:
         width = self._surface.get_width()
         scale /= 100

@@ -353,16 +353,22 @@ class Game(View):
         screen_height = self._surface.get_height()
 
         level_font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
-                                  self._scale.text(2.5))
+                                    self._scale.text(2.5))
+        score_font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
+                                    self._scale.text(1.3))
 
         level_text = level_font.render(f"LEVEL {self._session.level_number}",
-                                       1, "white")
+                                        1, "white")
 
         hud_size = (screen_width - maze_width, screen_height)
-        level_pos = ((hud_size[0] / 2 - level_text.get_width() / 2) + maze_width, 30)
+        level_pos = ((hud_size[0] / 2 - level_text.get_width() / 2) + maze_width, self._scale.pos_height(3))
+        score_pos = (maze_width + 30, self._scale.pos_height(10))
 
         while self._running:
+            score_text = score_font.render(f"Score : {self._session.score}",
+                                            1, "white")
 
+            self._surface.blit(score_text, (score_pos))
             self._surface.blit(level_text, (level_pos))
 
             yield
@@ -403,7 +409,6 @@ class Game(View):
             clock = pg.time.Clock()
 
             while self._running:
-                self._get_events()
                 state = self._session.state
                 self._dt = clock.tick(60) / 1000
                 if state == GameState.LEVEL_WON:
@@ -426,6 +431,7 @@ class Game(View):
                     next(ghost)
                 next(pacman)
                 self._session.update(self._dt)
+                self._get_events()
                 pg.display.flip()
 
 

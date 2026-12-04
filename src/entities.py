@@ -1,6 +1,7 @@
 """Moving entities of the game."""
 
 from src.maze import Coordinate, Direction, Maze
+from math import floor
 
 
 class Player:
@@ -15,6 +16,11 @@ class Player:
 
     @property
     def position(self) -> Coordinate:
+        """Return the current cell as (x, y)."""
+        return (floor(self.x), floor(self.y))
+
+    @property
+    def visual_position(self) -> Coordinate:
         """Return the current cell as (x, y)."""
         return self.x, self.y
 

@@ -6,11 +6,12 @@ from enum import Enum, auto
 
 from src.cheats import SPEED_BOOST_FACTOR, Cheats
 from src.entities import Player
-from src.ghost import TIME_EPSILON, Ghost
+from src.ghost import FRIGHTENED_SLOWDOWN, TIME_EPSILON, Ghost
 from src.maze import Coordinate, Direction, Maze
 
 
 MAX_FRAME_TIME = 0.25
+HITBOX = 0.3
 SUBSTEP = 0.05
 
 PLAYER_MOVE_INTERVAL = 0.30
@@ -220,15 +221,47 @@ class Game:
         if self.state is GameState.PLAYING:
             self.time_left = self.level_max_time
 
+    @staticmethod
+    def _exact_pos(
+        cell: Coordinate,
+        direction: Direction | None,
+        accumulator: float,
+        interval: float,
+    ) -> tuple[float, float]:
+        """Return where the sprite really is, in cells, as the view draws it."""
+
+        if direction is None:
+            return float(cell[0]), float(cell[1])
+
+        fraction = accumulator / interval
+
+        return (cell[0] + direction.dx * fraction,
+                cell[1] + direction.dy * fraction)
+
     def _check_collisions(self) -> None:
         """Handle collisions between the player and ghosts."""
+
+        player_x, player_y = self._exact_pos(
+            self.player.position,
+            self.player.direction,
+            self._accumulator,
+            self.player_interval,
+        )
 
         for ghost in self.ghosts:
 
             if ghost.is_respawning:
                 continue
 
-            if ghost.position != self.player.position:
+            ghost_x, ghost_y = self._exact_pos(
+                ghost.position,
+                ghost.direction,
+                ghost.accumulator,
+                ghost.interval,
+            )
+
+            if (abs(ghost_x - player_x) >= HITBOX
+                    or abs(ghost_y - player_y) >= HITBOX):
                 continue
 
             if ghost.frightened:
@@ -295,6 +328,31 @@ class Game:
 
         # Move the player at regular intervals.
         self._accumulator += dt
+
+        if (self.player.direction is not None
+                and self.player.desired is self.player.direction.opposite):
+
+            if (self._accumulator < TIME_EPSILON
+                    and self.maze.can_move(*self.player.position,
+                                           self.player.desired)):
+                # On a cell centre: just turn round, there is nothing to mirror.
+                self.player.direction = self.player.desired
+                self.player.desired = None
+
+            elif self.player.step(self.maze):
+                # self._eat(self.player.position)
+                self._accumulator = self.player_interval - self._accumulator
+
+                if self.state is GameState.PLAYING:
+                    self._check_collisions()
+
+        # Standing still with a legal request: take it without moving a cell.
+        elif self.player.direction is None and self.player.desired is not None:
+            self.player.step(self.maze)
+
+        # Never keep credit in reserve: 0 <= accumulator < interval.
+        if self.player.direction is None:
+            self._accumulator = 0.0
 
         while (
             self._accumulator >= self.player_interval - TIME_EPSILON

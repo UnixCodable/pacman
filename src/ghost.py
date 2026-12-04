@@ -71,6 +71,15 @@ class Ghost:
         """Return the accumulation of time"""
         return self._accumulator
 
+    @property
+    def interval(self) -> float:
+        """Seconds per cell, frightened slowdown included."""
+
+        if self.frightened:
+            return self.move_interval * FRIGHTENED_SLOWDOWN
+
+        return self.move_interval
+
     def reset(self) -> None:
         """Return to the start cell (used at level start / after a life)."""
         self.x, self.y = self.start

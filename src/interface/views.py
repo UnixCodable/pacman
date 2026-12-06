@@ -6,6 +6,7 @@ import pygame as pg
 import sys
 from itertools import cycle
 
+from src.cheats import Cheat
 from src.game import GameState
 from src.ghost import FRIGHTENED_SLOWDOWN
 from src.maze import Direction
@@ -17,7 +18,7 @@ from pyvidplayer2 import Video
 from abc import ABC, abstractmethod
 from .actions.views_actions import ViewAction
 
-MAP_PATH = "src/interface/assets/map"
+ASSETS_PATH = "src/interface/assets"
 
 
 class View(ABC):
@@ -81,8 +82,11 @@ class Game(View):
         self._session = GameSession(self._config)
         self._accumulated = 0
 
-    def _calc_pos(self, pos: tuple[float, float], direction: Direction,
-                  accumulator: float, time_interval: float):
+    def _calc_pos(self,
+                  pos: tuple[float, float],
+                  direction: Direction | None,
+                  accumulator: float,
+                  time_interval: float) -> tuple[float, float]:
 
         case_interval = self._tile_size * 2
         interval = case_interval * (accumulator / time_interval)
@@ -101,8 +105,8 @@ class Game(View):
         return n_pos
 
     def _draw_pellets(self):
-        pellet_frame = pg.image.load('src/interface/assets/items/tile_0009.png')
-        power_frame = pg.image.load('src/interface/assets/items/tile_0010.png')
+        pellet_frame = pg.image.load(f'{ASSETS_PATH}/items/tile_0009.png')
+        power_frame = pg.image.load(f'{ASSETS_PATH}/items/tile_0010.png')
         pellet_frame = pellet_frame.convert_alpha()
         pellet_frame = pg.transform.scale(pellet_frame,
                                           (self._tile_size, self._tile_size))
@@ -127,26 +131,26 @@ class Game(View):
     def _draw_ghost(self, maze: pg.Surface, ghost_number: int):
 
         ghost = [
-            pg.image.load(f'src/interface/assets/ghost/{ghost_number}/tile_0001.png'),
-            pg.image.load(f'src/interface/assets/ghost/{ghost_number}/tile_0002.png'),
-            pg.image.load(f'src/interface/assets/ghost/{ghost_number}/tile_0003.png'),
-            pg.image.load(f'src/interface/assets/ghost/{ghost_number}/tile_0002.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/{ghost_number}/tile_0001.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/{ghost_number}/tile_0002.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/{ghost_number}/tile_0003.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/{ghost_number}/tile_0002.png'),
         ]
 
         frightened = [
-            pg.image.load('src/interface/assets/ghost/frightened/tile_0001.png'),
-            pg.image.load('src/interface/assets/ghost/frightened/tile_0002.png'),
-            pg.image.load('src/interface/assets/ghost/frightened/tile_0003.png'),
-            pg.image.load('src/interface/assets/ghost/frightened/tile_0002.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/frightened/tile_0001.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/frightened/tile_0002.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/frightened/tile_0003.png'),
+            pg.image.load(f'{ASSETS_PATH}/ghost/frightened/tile_0002.png'),
         ]
 
         faces = [
-            pg.image.load('src/interface/assets/faces/face_0001.png'),
-            pg.image.load('src/interface/assets/faces/face_0002.png'),
-            pg.image.load('src/interface/assets/faces/face_0003.png'),
-            pg.image.load('src/interface/assets/faces/face_0004.png'),
-            pg.image.load('src/interface/assets/faces/face_0005.png'),
-            pg.image.load('src/interface/assets/faces/face_0006.png')
+            pg.image.load(f'{ASSETS_PATH}/faces/face_0001.png'),
+            pg.image.load(f'{ASSETS_PATH}/faces/face_0002.png'),
+            pg.image.load(f'{ASSETS_PATH}/faces/face_0003.png'),
+            pg.image.load(f'{ASSETS_PATH}/faces/face_0004.png'),
+            pg.image.load(f'{ASSETS_PATH}/faces/face_0005.png'),
+            pg.image.load(f'{ASSETS_PATH}/faces/face_0006.png')
         ]
 
         ghost_sequence = cycle(ghost)
@@ -173,7 +177,10 @@ class Game(View):
             direction = entity.direction
             if frightened_status:
                 exact_pos = self._calc_pos(
-                    pos_scaled, direction, accumulator, move_interval * FRIGHTENED_SLOWDOWN)
+                    pos_scaled,
+                    direction,
+                    accumulator,
+                    move_interval * FRIGHTENED_SLOWDOWN)
             else:
                 exact_pos = self._calc_pos(
                     pos_scaled, direction, accumulator, move_interval)
@@ -209,10 +216,18 @@ class Game(View):
 
     def _draw_pacman(self, maze: pg.Surface):
         pacman = [
-            pg.transform.scale(pg.image.load('src/interface/assets/pacman/tile_0001.png'), (self._tile_size, self._tile_size)),
-            pg.transform.scale(pg.image.load('src/interface/assets/pacman/tile_0002.png'), (self._tile_size, self._tile_size)),
-            pg.transform.scale(pg.image.load('src/interface/assets/pacman/tile_0003.png'), (self._tile_size, self._tile_size)),
-            pg.transform.scale(pg.image.load('src/interface/assets/pacman/tile_0002.png'), (self._tile_size, self._tile_size)),
+            pg.transform.scale(
+                pg.image.load(f'{ASSETS_PATH}/pacman/tile_0001.png'),
+                (self._tile_size, self._tile_size)),
+            pg.transform.scale(
+                pg.image.load(f'{ASSETS_PATH}/pacman/tile_0002.png'),
+                (self._tile_size, self._tile_size)),
+            pg.transform.scale(
+                pg.image.load(f'{ASSETS_PATH}/pacman/tile_0003.png'),
+                (self._tile_size, self._tile_size)),
+            pg.transform.scale(
+                pg.image.load(f'{ASSETS_PATH}/pacman/tile_0002.png'),
+                (self._tile_size, self._tile_size)),
         ]
 
         player = self._session.game.player
@@ -231,7 +246,8 @@ class Game(View):
 
             current_time = time() / 1000
             direction = player.direction
-            exact_pos = self._calc_pos(pos_scaled, direction, accumulator, game.player_interval)
+            exact_pos = self._calc_pos(
+                pos_scaled, direction, accumulator, game.player_interval)
 
             if current_time - 0.00007 > last_time:
                 pacman_frame = next(pacman_sequence)
@@ -259,21 +275,21 @@ class Game(View):
         height = self._session.game.maze.height
 
         walls = {
-            1: pg.image.load(f"{MAP_PATH}/tile_0067.png"),
-            2: pg.image.load(f"{MAP_PATH}/tile_0087.png"),
-            3: pg.image.load(f"{MAP_PATH}/tile_0080.png"),
-            4: pg.image.load(f"{MAP_PATH}/tile_0068.png"),
-            5: pg.image.load(f"{MAP_PATH}/tile_0063.png"),
-            6: pg.image.load(f"{MAP_PATH}/tile_0101.png"),
-            7: pg.image.load(f"{MAP_PATH}/tile_0091.png"),
-            8: pg.image.load(f"{MAP_PATH}/tile_0086.png"),
-            9: pg.image.load(f"{MAP_PATH}/tile_0061.png"),
-            10: pg.image.load(f"{MAP_PATH}/tile_0099.png"),
-            11: pg.image.load(f"{MAP_PATH}/tile_0071.png"),
-            12: pg.image.load(f"{MAP_PATH}/tile_0100.png"),
-            13: pg.image.load(f"{MAP_PATH}/tile_0072.png"),
-            14: pg.image.load(f"{MAP_PATH}/tile_0090.png"),
-            15: pg.image.load(f"{MAP_PATH}/tile_0219.png"),
+            1: pg.image.load(f"{ASSETS_PATH}/map/tile_0067.png"),
+            2: pg.image.load(f"{ASSETS_PATH}/map/tile_0087.png"),
+            3: pg.image.load(f"{ASSETS_PATH}/map/tile_0080.png"),
+            4: pg.image.load(f"{ASSETS_PATH}/map/tile_0068.png"),
+            5: pg.image.load(f"{ASSETS_PATH}/map/tile_0063.png"),
+            6: pg.image.load(f"{ASSETS_PATH}/map/tile_0101.png"),
+            7: pg.image.load(f"{ASSETS_PATH}/map/tile_0091.png"),
+            8: pg.image.load(f"{ASSETS_PATH}/map/tile_0086.png"),
+            9: pg.image.load(f"{ASSETS_PATH}/map/tile_0061.png"),
+            10: pg.image.load(f"{ASSETS_PATH}/map/tile_0099.png"),
+            11: pg.image.load(f"{ASSETS_PATH}/map/tile_0071.png"),
+            12: pg.image.load(f"{ASSETS_PATH}/map/tile_0100.png"),
+            13: pg.image.load(f"{ASSETS_PATH}/map/tile_0072.png"),
+            14: pg.image.load(f"{ASSETS_PATH}/map/tile_0090.png"),
+            15: pg.image.load(f"{ASSETS_PATH}/map/tile_0219.png"),
         }
 
         tile_size = 16
@@ -284,11 +300,11 @@ class Game(View):
             pg.Rect(5, 5, surface.get_width() - 10, surface.get_height() - 10)
         )
         walls_pos = self._session.game.maze.walls
-        intersections = {}
+        intersection = {}
 
         for y in range(height + 1):
             for x in range(width + 1):
-                intersections.update({(x, y): 0})
+                intersection.update({(x, y): 0})
 
         for pos_y in range(len(walls_pos)):
             for pos_x, wall in enumerate(walls_pos[pos_y]):
@@ -298,41 +314,41 @@ class Game(View):
                     if w == Direction.EAST:
                         surface.blit(walls[3], (x + tile_size, y))
                         try:
-                            temp = intersections[(pos_x + 1, pos_y)] + 1
-                            intersections.update({(pos_x + 1, pos_y): temp})
-                            temp = intersections[(pos_x + 1, pos_y + 1)] + 10
-                            intersections.update({(pos_x + 1, pos_y + 1): temp})
+                            temp = intersection[(pos_x + 1, pos_y)] + 1
+                            intersection.update({(pos_x + 1, pos_y): temp})
+                            temp = intersection[(pos_x + 1, pos_y + 1)] + 10
+                            intersection.update({(pos_x + 1, pos_y + 1): temp})
                         except KeyError:
                             pass
                     elif w == Direction.WEST:
                         surface.blit(walls[3], (x - tile_size, y))
                         try:
-                            temp = intersections[(pos_x, pos_y)] + 1
-                            intersections.update({(pos_x, pos_y): temp})
-                            temp = intersections[(pos_x, pos_y + 1)] + 10
-                            intersections.update({(pos_x, pos_y + 1): temp})
+                            temp = intersection[(pos_x, pos_y)] + 1
+                            intersection.update({(pos_x, pos_y): temp})
+                            temp = intersection[(pos_x, pos_y + 1)] + 10
+                            intersection.update({(pos_x, pos_y + 1): temp})
                         except KeyError:
                             pass
                     elif w == Direction.NORTH:
                         surface.blit(walls[12], (x, y - tile_size))
                         try:
-                            temp = intersections[(pos_x, pos_y)] + 1000
-                            intersections.update({(pos_x, pos_y): temp})
-                            temp = intersections[(pos_x + 1, pos_y)] + 100
-                            intersections.update({(pos_x + 1, pos_y): temp})
+                            temp = intersection[(pos_x, pos_y)] + 1000
+                            intersection.update({(pos_x, pos_y): temp})
+                            temp = intersection[(pos_x + 1, pos_y)] + 100
+                            intersection.update({(pos_x + 1, pos_y): temp})
                         except KeyError:
                             pass
                     elif w == Direction.SOUTH:
                         surface.blit(walls[12], (x, y + tile_size))
                         try:
-                            temp = intersections[(pos_x, pos_y + 1)] + 1000
-                            intersections.update({(pos_x, pos_y + 1): temp})
-                            temp = intersections[(pos_x + 1, pos_y + 1)] + 100
-                            intersections.update({(pos_x + 1, pos_y + 1): temp})
+                            temp = intersection[(pos_x, pos_y + 1)] + 1000
+                            intersection.update({(pos_x, pos_y + 1): temp})
+                            temp = intersection[(pos_x + 1, pos_y + 1)] + 100
+                            intersection.update({(pos_x + 1, pos_y + 1): temp})
                         except KeyError:
                             pass
 
-        for pos, inter in intersections.items():
+        for pos, inter in intersection.items():
             x = pos[0] * tile_size * 2
             y = pos[1] * tile_size * 2
             binary = int('0b' + str(inter).replace('2', '1'), 2)
@@ -353,23 +369,115 @@ class Game(View):
         screen_height = self._surface.get_height()
 
         level_font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
-                                    self._scale.text(2.5))
-        score_font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
-                                    self._scale.text(1.3))
+                                  self._scale.text(2.5))
+        second_font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
+                                   self._scale.text(1.5))
 
         level_text = level_font.render(f"LEVEL {self._session.level_number}",
-                                        1, "white")
+                                       1, "white")
 
         hud_size = (screen_width - maze_width, screen_height)
-        level_pos = ((hud_size[0] / 2 - level_text.get_width() / 2) + maze_width, self._scale.pos_height(3))
-        score_pos = (maze_width + 30, self._scale.pos_height(10))
+        level_pos = (
+            (hud_size[0] / 2 - level_text.get_width() / 2) + maze_width,
+            self._scale.pos_height(3))
+        time_pos = (maze_width + 30, self._scale.pos_height(15))
+        score_pos = (maze_width + 30, self._scale.pos_height(22))
+        life_asset = pg.image.load(f"{ASSETS_PATH}/pacman/tile_0002.png")
+        life_asset = pg.transform.scale(life_asset,
+                                        (self._tile_size, self._tile_size))
 
         while self._running:
-            score_text = score_font.render(f"Score : {self._session.score}",
-                                            1, "white")
+            score_text = second_font.render(
+                f"Score: {self._session.score}",
+                1, "white")
+            time_text = second_font.render(
+                f"Time left: {round(self._session.time_left)}",
+                1, "white")
 
-            self._surface.blit(score_text, (score_pos))
-            self._surface.blit(level_text, (level_pos))
+            for lives in range(self._session.lives):
+                life_pos = (maze_width + 30 + (life_asset.get_width() * lives),
+                            self._scale.pos_height(29))
+                self._surface.blit(life_asset, life_pos)
+            self._surface.blit(time_text, time_pos)
+            self._surface.blit(score_text, score_pos)
+            self._surface.blit(level_text, level_pos)
+
+            yield
+
+    def _pause_menu(self) -> Generator:
+        x, y = self._scale.size(50, 70)
+        surface_w = self._surface.get_width()
+        surface_h = self._surface.get_height()
+
+        continue_button_size = self._scale.size(24, 6)
+        leaderboard_button_size = self._scale.size(30, 6)
+        cheats_on_button_size = self._scale.size(28, 6)
+        cheats_off_button_size = self._scale.size(30, 6)
+        exit_button_size = self._scale.size(34, 6)
+
+        continue_button_pos = (surface_w / 2 - continue_button_size[0] / 2,
+                               surface_h / 2 - y / 1.8 + y / 5)
+        leaderboard_button_pos = (
+            surface_w / 2 - leaderboard_button_size[0] / 2,
+            surface_h / 2 - y / 1.8 + y / 5 * 2)
+        cheats_on_button_pos = (surface_w / 2 - cheats_on_button_size[0] / 2,
+                                surface_h / 2 - y / 1.8 + y / 5 * 3)
+        cheats_off_button_pos = (surface_w / 2 - cheats_off_button_size[0] / 2,
+                                 surface_h / 2 - y / 1.8 + y / 5 * 3)
+        exit_button_pos = (surface_w / 2 - exit_button_size[0] / 2,
+                           surface_h / 2 - y / 1.8 + y / 5 * 4)
+
+        continue_button = MenuButton(
+            continue_button_pos,
+            continue_button_size,
+            "Continue",
+            self._surface,
+            ViewAction.CONTINUE)
+
+        cheats_on_button = MenuButton(
+            cheats_on_button_pos,
+            cheats_on_button_size,
+            "Cheats: On",
+            self._surface,
+            ViewAction.TRIGGER_CHEATS)
+
+        cheats_off_button = MenuButton(
+            cheats_off_button_pos,
+            cheats_off_button_size,
+            "Cheats: Off",
+            self._surface,
+            ViewAction.TRIGGER_CHEATS)
+
+        leaderboard_button = MenuButton(
+            leaderboard_button_pos,
+            leaderboard_button_size,
+            "Leaderboard",
+            self._surface,
+            ViewAction.LEADERBOARD)
+
+        exit_button = MenuButton(
+            exit_button_pos,
+            exit_button_size,
+            "Exit to menu",
+            self._surface,
+            ViewAction.EXIT)
+
+        left_pos = surface_w / 2 - (x / 2)
+        top_pos = surface_h / 2 - (y / 2)
+        zone = pg.Surface((x, y), pg.SRCALPHA).convert_alpha()
+
+        while self._running:
+
+            pg.draw.rect(zone, "lightcyan", (0, 0, x, y), border_radius=20)
+            pg.draw.rect(zone, "yellow", (0, 0, x, y), 15, 20)
+            self._surface.blit(zone, (left_pos, top_pos))
+            if self._session.cheats.enabled:
+                cheats_on_button.render()
+            else:
+                cheats_off_button.render()
+            continue_button.render()
+            leaderboard_button.render()
+            exit_button.render()
 
             yield
 
@@ -379,6 +487,13 @@ class Game(View):
             if event.type == pg.QUIT:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
                 self._running = False
+            if event.type == ViewAction.EXIT.value:
+                pg.event.post(pg.event.Event(ViewAction.MENU.value))
+                self._running = False
+            if event.type == ViewAction.CONTINUE.value:
+                self._session.toggle_pause()
+            if event.type == ViewAction.TRIGGER_CHEATS.value:
+                self._session.toggle_cheat_mode()
             if event.type == pg.KEYDOWN:
                 if event.key == pg.K_RIGHT:
                     self._session.set_direction(Direction.EAST)
@@ -388,8 +503,29 @@ class Game(View):
                     self._session.set_direction(Direction.NORTH)
                 if event.key == pg.K_DOWN:
                     self._session.set_direction(Direction.SOUTH)
-                if event.key == pg.K_l:
-                    self._session.game.force_win()
+                if event.key == pg.K_1:
+                    msg = self._session.apply_cheat(Cheat.INVINCIBLE)
+                    print(msg)
+                if event.key == pg.K_2:
+                    msg = self._session.apply_cheat(Cheat.FREEZE_GHOSTS)
+                    print(msg)
+                if event.key == pg.K_3:
+                    msg = self._session.apply_cheat(Cheat.SPEED_BOOST)
+                    print(msg)
+                if event.key == pg.K_4:
+                    msg = self._session.apply_cheat(Cheat.EXTRA_LIFE)
+                    print(msg)
+                if event.key == pg.K_5:
+                    msg = self._session.apply_cheat(Cheat.SKIP_LEVEL)
+                    print(msg)
+                if event.key == pg.K_6:
+                    msg = self._session.apply_cheat(Cheat.POWER_UP)
+                    print(msg)
+                if event.key == pg.K_7:
+                    msg = self._session.apply_cheat(Cheat.LOW_TIME)
+                    print(msg)
+                if event.key == pg.K_ESCAPE:
+                    self._session.toggle_pause()
 
     def run(self):
 
@@ -401,6 +537,7 @@ class Game(View):
             maze = self._draw_maze()
             pacman = self._draw_pacman(maze)
             pellet = self._draw_pellets()
+            pause_menu = self._pause_menu()
             hud = self._update_hud(maze)
             ghosts = []
             for ghost in range(len(self._session.game.ghosts)):
@@ -430,6 +567,8 @@ class Game(View):
                 for ghost in ghosts:
                     next(ghost)
                 next(pacman)
+                if state == GameState.PAUSED:
+                    next(pause_menu)
                 self._session.update(self._dt)
                 self._get_events()
                 pg.display.flip()
@@ -457,13 +596,12 @@ class Cinematics(View):
                 self._video.stop()
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
                 self._running = False
-            if event.type == pg.KEYDOWN:
-                if event.key == pg.K_ESCAPE:
-                    self._video.set_speed(1)
-                    if self._end_frame > 0:
-                        self._video.seek_frame(self._end_frame - 2)
-                    else:
-                        self._video.seek_frame(self._video.frame_count - 2)
+            if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:
+                self._video.set_speed(1)
+                if self._end_frame > 0:
+                    self._video.seek_frame(self._end_frame - 2)
+                else:
+                    self._video.seek_frame(self._video.frame_count - 2)
 
     def run(self) -> None:
         self._video.resize(self._surface.get_size())

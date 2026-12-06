@@ -7,7 +7,9 @@ class ViewAction(Enum):
     with random generated numbers for pygame.event.
     """
     LEADERBOARD = pg.event.custom_type()
+    TRIGGER_CHEATS = pg.event.custom_type()
     SETTINGS = pg.event.custom_type()
+    CONTINUE = pg.event.custom_type()
     MENU = pg.event.custom_type()
     GAME = pg.event.custom_type()
     EXIT = pg.event.custom_type()

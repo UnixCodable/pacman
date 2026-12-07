@@ -8,6 +8,7 @@ class ViewAction(Enum):
     """
     LEADERBOARD = pg.event.custom_type()
     TRIGGER_CHEATS = pg.event.custom_type()
+    GAME_OVER = pg.event.custom_type()
     SETTINGS = pg.event.custom_type()
     CONTINUE = pg.event.custom_type()
     MENU = pg.event.custom_type()

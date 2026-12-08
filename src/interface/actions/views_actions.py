@@ -11,6 +11,7 @@ class ViewAction(Enum):
     GAME_OVER = pg.event.custom_type()
     SETTINGS = pg.event.custom_type()
     CONTINUE = pg.event.custom_type()
+    COMMANDS = pg.event.custom_type()
     MENU = pg.event.custom_type()
     GAME = pg.event.custom_type()
     EXIT = pg.event.custom_type()

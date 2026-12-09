@@ -18,6 +18,7 @@ dist/
 
 # Local configuration and generated data
 highscores.json
+interface_settings.json
 
 # Editors and operating systems
 .vscode/

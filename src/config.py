@@ -331,3 +331,51 @@ class ConfigParser:
             )
 
         return result
+
+
+class InterfaceSettings:
+    @property
+    def size(cls) -> tuple[int, int]:
+        return (cls._width, cls._height)
+
+    @property
+    def sound(cls) -> int:
+        return cls._sound
+
+    @property
+    def cinematics(cls) -> bool:
+        return cls._cinematics
+
+    @property
+    def fullscreen(cls) -> bool:
+        return cls._fullscreen
+
+    @classmethod
+    def load(cls):
+        try:
+            with open("interface_settings.json", "r") as file:
+                settings = json.load(file)
+                cls._width = int(settings['resolution'][0])
+                cls._height = int(settings['resolution'][1])
+                cls._sound = int(settings['sound'])
+                cls._cinematics = bool(settings['cinematics'])
+                cls._fullscreen = bool(settings['fullscreen'])
+        except Exception:
+            cls.rewrite([1440, 1080], 10, True, False)
+
+    @classmethod
+    def rewrite(cls,
+                resolution: list[int, int],
+                sound: int,
+                cinematics: bool,
+                fullscreen: bool):
+        with open("interface_settings.json", "w") as file:
+            json.dump({"resolution": resolution,
+                       "sound": sound,
+                       "cinematics": cinematics,
+                       "fullscreen": fullscreen}, file)
+        cls._width = int(resolution[0])
+        cls._height = int(resolution[1])
+        cls._sound = int(sound)
+        cls._cinematics = bool(cinematics)
+        cls._fullscreen = bool(fullscreen)

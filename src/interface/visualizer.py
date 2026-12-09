@@ -1,6 +1,8 @@
 import pygame as pg
 import sys
 from pyvidplayer2 import Video
+
+from src.config import InterfaceSettings
 from .views import Cinematics, Menu, Settings, Leaderboard, Game
 from .actions.views_actions import ViewAction
 
@@ -10,7 +12,12 @@ pg.display.set_caption("Pacman: 44 years later")
 
 class Window:
     def __init__(self):
-        self._surface = pg.display.set_mode((1440, 1080))
+        InterfaceSettings.load()
+
+        if InterfaceSettings().fullscreen:
+            self._surface = pg.display.set_mode(InterfaceSettings().size, pg.FULLSCREEN)
+        else:
+            self._surface = pg.display.set_mode(InterfaceSettings().size)
         self._running = True
         self._intro = Cinematics(
             Video('src/interface/assets/cinematics/intro.mp4'),

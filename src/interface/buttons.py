@@ -46,13 +46,14 @@ class MenuButton(Button):
                  tag: str,
                  surface: pg.Surface,
                  action: Enum,
-                 text_size: float = 0) -> None:
+                 text_size: float = 0,
+                 color: pg.Color = "white") -> None:
 
         super().__init__(pos, tag, surface, dimensions, action)
 
         if text_size == 0:
             text_size = self._scale.text(2.5)
-        self._color = pg.Color('lightslateblue')
+        self._color = color
         self._color_hover = pg.Color('goldenrod1')
         self._font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
                                   text_size)

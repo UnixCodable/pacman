@@ -91,14 +91,16 @@ class Settings(View):
             size_commands,
             "Commands",
             self._surface,
-            ViewAction.COMMANDS)
+            ViewAction.COMMANDS,
+            color="gray32")
 
         self._menu_button_exit = MenuButton(
             pos_exit,
             size_exit,
             "Return to menu",
             self._surface,
-            ViewAction.MENU)
+            ViewAction.MENU,
+            color="gray32")
 
         arrow_left_res = MenuButton(
             self._scale.pos(61, 32),

@@ -57,6 +57,6 @@ class Window:
         sys.exit(0)
 
 
-if __name__ == "__main__":
-    display = Window()
-    display.launch()
+# if __name__ == "__main__":
+#     display = Window()
+#     display.launch()

@@ -24,6 +24,11 @@ class Scaling:
         y /= 100
         return int(height * y)
 
+    def pos_width(self, y: float) -> int:
+        width = self._surface.get_width()
+        y /= 100
+        return int(width * y)
+
     def text(self, scale: float) -> int:
         width = self._surface.get_width()
         scale /= 100

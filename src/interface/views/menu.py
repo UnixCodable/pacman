@@ -1,5 +1,7 @@
 import pygame as pg
 
+from src.config import InterfaceSettings
+
 from .view_abstract_base import View
 from ..actions.views_actions import ViewAction
 from ..buttons import MenuButton
@@ -11,6 +13,8 @@ class Menu(View):
         super().__init__(surface)
 
         self._footer = pg.image.load('src/interface/assets/footer.png')
+        self._sound = pg.mixer.Sound("src/interface/assets/sounds/menu.mp3")
+        self._sound.set_volume(InterfaceSettings().sound / 10)
 
     def _get_events(self):
         for event in pg.event.get(exclude=(pg.KEYUP, pg.MOUSEBUTTONUP)):
@@ -75,6 +79,7 @@ class Menu(View):
 
     def run(self):
 
+        pg.mixer.Channel(2).play(self._sound, loops=10000)
         self._update_buttons()
 
         while self._running:

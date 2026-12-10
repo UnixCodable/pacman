@@ -11,7 +11,7 @@ from ..buttons import MenuButton
 from ...game import GameState
 from ...cheats import Cheat
 from ...session import GameSession
-from ...config import ConfigParser
+from ...config import ConfigParser, InterfaceSettings
 from ...maze import Direction
 from ...ghost import FRIGHTENED_SLOWDOWN
 
@@ -26,6 +26,8 @@ class Game(View):
         self._config = ConfigParser().load_config("config.json")
         self._session = GameSession(self._config)
         self._accumulated = 0
+        self._sound = pg.mixer.Sound("src/interface/assets/sounds/game.mp3")
+        self._sound.set_volume(InterfaceSettings().sound / 10)
 
     def _calc_pos(self,
                   pos: tuple[float, float],
@@ -476,6 +478,7 @@ class Game(View):
     def run(self):
 
         state = self._session.game.state
+        pg.mixer.Channel(2).play(self._sound, loops=10000)
         # Thread(target=self._get_events).start()
 
         while self._running:

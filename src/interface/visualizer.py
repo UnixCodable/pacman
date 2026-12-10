@@ -55,8 +55,3 @@ class Window:
             self._get_events()
         pg.quit()
         sys.exit(0)
-
-
-# if __name__ == "__main__":
-#     display = Window()
-#     display.launch()

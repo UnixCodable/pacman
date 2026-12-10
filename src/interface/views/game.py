@@ -416,7 +416,7 @@ class Game(View):
 
         while self._running:
 
-            pg.draw.rect(zone, "lightcyan", (0, 0, x, y), border_radius=20)
+            pg.draw.rect(zone, "gray17", (0, 0, x, y), border_radius=20)
             pg.draw.rect(zone, "yellow", (0, 0, x, y), 15, 20)
             self._surface.blit(zone, (left_pos, top_pos))
             if self._session.cheats.enabled:
@@ -479,7 +479,6 @@ class Game(View):
 
         state = self._session.game.state
         pg.mixer.Channel(2).play(self._sound, loops=10000)
-        # Thread(target=self._get_events).start()
 
         while self._running:
 

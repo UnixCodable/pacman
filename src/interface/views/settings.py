@@ -2,6 +2,7 @@ import pygame as pg
 
 from typing import Generator
 
+from src.config import InterfaceSettings
 from src.interface.actions.buttons_actions import ButtonAction
 
 from .view_abstract_base import View, ASSETS_PATH
@@ -14,6 +15,31 @@ class Settings(View):
     def __init__(self, surface: pg.Surface):
         super().__init__(surface)
         self._running = True
+        self._size_param = InterfaceSettings().size
+        self._fullscreen_param = InterfaceSettings().fullscreen
+        self._sound_param = InterfaceSettings().sound
+        self._cinematics_param = InterfaceSettings().cinematics
+
+    def _draw_settings(self) -> Generator:
+        font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
+                            self._scale.text(1.5))
+
+        while self._running:
+
+            res = str(self._size_param[0]) + 'x' + str(self._size_param[1])
+            res_text = font.render(res, True, "white")
+            fullscreen_text = font.render(
+                "Yes" if self._fullscreen_param else "No", True, "white")
+            cinematics_text = font.render(
+                "Yes" if self._cinematics_param else "No", True, "white")
+            sound_text = font.render(str(self._sound_param), True, "white")
+
+            self._surface.blit(res_text, self._scale.pos(65, 33))
+            self._surface.blit(fullscreen_text, self._scale.pos(70, 45))
+            self._surface.blit(sound_text, self._scale.pos(70, 57))
+            self._surface.blit(cinematics_text, self._scale.pos(70, 69))
+
+            yield
 
     def _draw_title(self) -> Generator:
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
@@ -50,6 +76,12 @@ class Settings(View):
 
             yield
 
+    def _get_res(self, way: str):
+        available = [mode for mode in pg.display.list_modes()
+                     if int(mode[1] * (4/3)) == mode[0]]
+
+        print(available)
+
     def _draw_frame(self) -> Generator:
         surface_w = self._surface.get_width()
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
@@ -69,9 +101,32 @@ class Settings(View):
             pg.draw.rect(self._surface, "goldenrod1", frame, 10, 20)
 
             self._surface.blit(resolution, self._scale.pos(20, 33))
-            self._surface.blit(fullscreen, self._scale.pos(20, 46))
-            self._surface.blit(sound, self._scale.pos(20, 60))
-            self._surface.blit(cinematics, self._scale.pos(20, 73))
+            self._surface.blit(fullscreen, self._scale.pos(20, 45))
+            self._surface.blit(sound, self._scale.pos(20, 57))
+            self._surface.blit(cinematics, self._scale.pos(20, 69))
+
+            yield
+
+    def _update_apply(self) -> Generator:
+        apply_button = MenuButton(
+            self._scale.pos(70, 78),
+            self._scale.size(12, 4.5),
+            "Apply",
+            self._surface,
+            ViewAction.COMMANDS,
+            self._scale.text(1.7))
+
+        while self._running:
+
+            checker = [
+                self._size_param == InterfaceSettings().size,
+                self._fullscreen_param == InterfaceSettings().fullscreen,
+                self._cinematics_param == InterfaceSettings().cinematics,
+                self._sound_param == InterfaceSettings().sound
+            ]
+
+            if not all(checker):
+                apply_button.render()
 
             yield
 
@@ -119,7 +174,7 @@ class Settings(View):
             self._scale.text(1.2))
 
         arrow_left_fullscreen = MenuButton(
-            self._scale.pos(61, 45),
+            self._scale.pos(61, 44),
             self._scale.size(3, 4),
             "<",
             self._surface,
@@ -127,7 +182,7 @@ class Settings(View):
             self._scale.text(1.2))
 
         arrow_right_fullscreen = MenuButton(
-            self._scale.pos(80, 45),
+            self._scale.pos(80, 44),
             self._scale.size(3, 4),
             ">",
             self._surface,
@@ -135,7 +190,7 @@ class Settings(View):
             self._scale.text(1.2))
 
         arrow_left_sound = MenuButton(
-            self._scale.pos(61, 59),
+            self._scale.pos(61, 56),
             self._scale.size(3, 4),
             "<",
             self._surface,
@@ -143,7 +198,7 @@ class Settings(View):
             self._scale.text(1.2))
 
         arrow_right_sound = MenuButton(
-            self._scale.pos(80, 59),
+            self._scale.pos(80, 56),
             self._scale.size(3, 4),
             ">",
             self._surface,
@@ -151,7 +206,7 @@ class Settings(View):
             self._scale.text(1.2))
 
         arrow_left_cinematics = MenuButton(
-            self._scale.pos(61, 72),
+            self._scale.pos(61, 68),
             self._scale.size(3, 4),
             "<",
             self._surface,
@@ -159,7 +214,7 @@ class Settings(View):
             self._scale.text(1.2))
 
         arrow_right_cinematics = MenuButton(
-            self._scale.pos(80, 72),
+            self._scale.pos(80, 68),
             self._scale.size(3, 4),
             ">",
             self._surface,
@@ -196,8 +251,11 @@ class Settings(View):
 
     def run(self):
         buttons = self._update_buttons()
+        settings = self._draw_settings()
+        apply = self._update_apply()
         frame = self._draw_frame()
         title = self._draw_title()
+        self._get_res("next")
 
         while self._running:
             self._surface.fill('lightcyan')
@@ -205,5 +263,7 @@ class Settings(View):
             next(title)
             next(frame)
             next(buttons)
+            next(settings)
+            next(apply)
             self._get_events()
             pg.display.flip()

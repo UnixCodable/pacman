@@ -44,7 +44,6 @@ class Window:
             if event.type == ViewAction.EXIT.value:
                 self._running = False
                 pg.quit()
-                sys.exit(0)
                 break
 
     def launch(self) -> None:
@@ -53,5 +52,3 @@ class Window:
         self._menu.run()
         while self._running:
             self._get_events()
-        pg.quit()
-        sys.exit(0)

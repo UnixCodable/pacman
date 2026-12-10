@@ -80,7 +80,7 @@ class Settings(View):
         available = [mode for mode in pg.display.list_modes()
                      if int(mode[1] * (4/3)) == mode[0]]
 
-        print(available)
+        
 
     def _draw_frame(self) -> Generator:
         surface_w = self._surface.get_width()

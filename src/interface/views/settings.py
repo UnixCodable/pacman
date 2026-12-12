@@ -244,7 +244,7 @@ class Settings(View):
                 pg.event.post(pg.event.Event(ViewAction.MENU.value))
                 self._running = False
             if event.type == ViewAction.COMMANDS.value:
-                commands = Commands(self._surface, True)
+                commands = Commands(self._surface)
                 commands.run()
 
     def run(self):

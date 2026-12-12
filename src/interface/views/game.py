@@ -4,6 +4,8 @@ from typing import Generator
 from itertools import cycle
 from time import time
 
+from src.interface.views.commands import Commands
+
 from .view_abstract_base import View, ASSETS_PATH
 from .final import Final
 from ..actions.views_actions import ViewAction
@@ -28,6 +30,10 @@ class Game(View):
         self._accumulated = 0
         self._sound = pg.mixer.Sound("src/interface/assets/sounds/game.mp3")
         self._sound.set_volume(InterfaceSettings().sound / 10)
+        self._given_lives = 0
+        self._skipped_level = 0
+        self._powered_up = 0
+        self._added_time = 0
 
     def _calc_pos(self,
                   pos: tuple[float, float],
@@ -320,6 +326,8 @@ class Game(View):
                                   self._scale.text(2.5))
         second_font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
                                    self._scale.text(1.5))
+        third_font = pg.font.Font("src/interface/assets/fonts/Emulogic.ttf",
+                                  self._scale.text(1))
 
         level_text = level_font.render(f"LEVEL {self._session.level_number}",
                                        1, "white")
@@ -334,6 +342,9 @@ class Game(View):
         life_asset = pg.transform.scale(life_asset,
                                         (self._tile_size, self._tile_size))
 
+        cheats_panel = pg.Rect((maze_width + 30, self._scale.pos_height(38)),
+                               (self._scale.size(45, 60)))
+
         while self._running:
             score_text = second_font.render(
                 f"Score: {self._session.score}",
@@ -344,11 +355,33 @@ class Game(View):
 
             for lives in range(self._session.lives):
                 life_pos = (maze_width + 30 + (life_asset.get_width() * lives),
-                            self._scale.pos_height(29))
+                            self._scale.pos_height(28))
                 self._surface.blit(life_asset, life_pos)
             self._surface.blit(time_text, time_pos)
             self._surface.blit(score_text, score_pos)
             self._surface.blit(level_text, level_pos)
+
+            if self._session.cheats.enabled:
+                pg.draw.rect(self._surface, "gray30", cheats_panel, 0, 20)
+                pg.draw.rect(self._surface, "darkorchid4", cheats_panel, 5, 20)
+                pg.draw.line(self._surface, "darkorchid4", (maze_width + 30, self._scale.pos_height(46)), (screen_width, self._scale.pos_height(46)), 5)
+                title = second_font.render(f"CHEATS PANEL", True, "white")
+                invincible_status = "On" if self._session.cheats.invincible else "Off"
+                invincible = third_font.render("Invicibility".ljust(18, '.') + invincible_status, True, "white")
+                freeze_status = "On" if self._session.cheats.freeze_ghosts else "Off"
+                freeze = third_font.render("Freezed ghosts".ljust(18, '.') + freeze_status, True, "white")
+                speed_status = "On" if self._session.cheats.speed_boost else "Off"
+                speed = third_font.render("Speed boost".ljust(18, '.') + speed_status, True, "white")
+                life = third_font.render("Given lives".ljust(18, '.') + str(self._given_lives), True, "white")
+                skipped = third_font.render("Skipped levels".ljust(18, '.') + str(self._skipped_level), True, "white")
+                power = third_font.render("Given powers".ljust(18, '.') + str(self._powered_up), True, "white")
+                self._surface.blit(title, (maze_width + 45, self._scale.pos_height(41)))
+                self._surface.blit(invincible, (maze_width + 45, self._scale.pos_height(50)))
+                self._surface.blit(freeze, (maze_width + 45, self._scale.pos_height(55)))
+                self._surface.blit(speed, (maze_width + 45, self._scale.pos_height(60)))
+                self._surface.blit(life, (maze_width + 45, self._scale.pos_height(65)))
+                self._surface.blit(skipped, (maze_width + 45, self._scale.pos_height(70)))
+                self._surface.blit(power, (maze_width + 45, self._scale.pos_height(75)))
 
             yield
 
@@ -358,16 +391,15 @@ class Game(View):
         surface_h = self._surface.get_height()
 
         continue_button_size = self._scale.size(24, 6)
-        leaderboard_button_size = self._scale.size(30, 6)
+        commands_button_size = self._scale.size(24, 6)
         cheats_on_button_size = self._scale.size(28, 6)
         cheats_off_button_size = self._scale.size(30, 6)
         exit_button_size = self._scale.size(34, 6)
 
         continue_button_pos = (surface_w / 2 - continue_button_size[0] / 2,
                                surface_h / 2 - y / 1.8 + y / 5)
-        leaderboard_button_pos = (
-            surface_w / 2 - leaderboard_button_size[0] / 2,
-            surface_h / 2 - y / 1.8 + y / 5 * 2)
+        commands_button_pos = (surface_w / 2 - commands_button_size[0] / 2,
+                               surface_h / 2 - y / 1.8 + y / 5 * 2)
         cheats_on_button_pos = (surface_w / 2 - cheats_on_button_size[0] / 2,
                                 surface_h / 2 - y / 1.8 + y / 5 * 3)
         cheats_off_button_pos = (surface_w / 2 - cheats_off_button_size[0] / 2,
@@ -396,12 +428,12 @@ class Game(View):
             self._surface,
             ViewAction.TRIGGER_CHEATS)
 
-        leaderboard_button = MenuButton(
-            leaderboard_button_pos,
-            leaderboard_button_size,
-            "Leaderboard",
+        commands_button = MenuButton(
+            commands_button_pos,
+            commands_button_size,
+            "Commands",
             self._surface,
-            ViewAction.LEADERBOARD)
+            ViewAction.COMMANDS)
 
         exit_button = MenuButton(
             exit_button_pos,
@@ -424,7 +456,7 @@ class Game(View):
             else:
                 cheats_off_button.render()
             continue_button.render()
-            leaderboard_button.render()
+            commands_button.render()
             exit_button.render()
 
             yield
@@ -440,6 +472,9 @@ class Game(View):
                 self._running = False
             if event.type == ViewAction.CONTINUE.value:
                 self._session.toggle_pause()
+            if event.type == ViewAction.COMMANDS.value:
+                commands = Commands(self._surface)
+                commands.run()
             if event.type == ViewAction.TRIGGER_CHEATS.value:
                 self._session.toggle_cheat_mode()
             if event.type == pg.KEYDOWN:
@@ -451,25 +486,29 @@ class Game(View):
                     self._session.set_direction(Direction.NORTH)
                 if event.key == pg.K_DOWN:
                     self._session.set_direction(Direction.SOUTH)
-                if event.key == pg.K_1:
+                if event.key == pg.K_1 and self._session.cheats:
                     msg = self._session.apply_cheat(Cheat.INVINCIBLE)
                     print(msg)
-                if event.key == pg.K_2:
+                if event.key == pg.K_2 and self._session.cheats:
                     msg = self._session.apply_cheat(Cheat.FREEZE_GHOSTS)
                     print(msg)
-                if event.key == pg.K_3:
+                if event.key == pg.K_3 and self._session.cheats:
                     msg = self._session.apply_cheat(Cheat.SPEED_BOOST)
                     print(msg)
-                if event.key == pg.K_4:
+                if event.key == pg.K_4 and self._session.cheats:
+                    self._given_lives += 1
                     msg = self._session.apply_cheat(Cheat.EXTRA_LIFE)
                     print(msg)
-                if event.key == pg.K_5:
+                if event.key == pg.K_5 and self._session.cheats:
+                    self._skipped_level += 1
                     msg = self._session.apply_cheat(Cheat.SKIP_LEVEL)
                     print(msg)
-                if event.key == pg.K_6:
+                if event.key == pg.K_6 and self._session.cheats:
+                    self._powered_up += 1
                     msg = self._session.apply_cheat(Cheat.POWER_UP)
                     print(msg)
-                if event.key == pg.K_7:
+                if event.key == pg.K_7 and self._session.cheats:
+                    self._added_time += 1
                     msg = self._session.apply_cheat(Cheat.LOW_TIME)
                     print(msg)
                 if event.key == pg.K_ESCAPE:

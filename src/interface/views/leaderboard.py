@@ -52,7 +52,7 @@ class Leaderboard(View):
 
     def _update_buttons(self) -> Generator:
         width = self._surface.get_width()
-        height = self._scale.pos_height(70)
+        height = self._scale.pos_height(80)
 
         size_exit = self._scale.size(40, 5)
 
@@ -80,7 +80,8 @@ class Leaderboard(View):
                 score = data.score
                 name = data.name
                 pos = (index + 1) * self._scale.pos_height(4)
-                text = str(index + 1) + '. ' + name.ljust(20, '.') + str(score)
+                text = (str(index + 1) + '. ' +
+                        name.ljust(20 - len(str(score)), '.') + str(score))
                 surface = font.render(text, True, "white")
                 pos_w = self._surface.get_width() / 2 - surface.get_width() / 2
                 self._surface.blit(surface,

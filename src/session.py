@@ -12,8 +12,8 @@ from src.maze_loader import MazeGeneration, MazeGenerationError
 
 logger = logging.getLogger(__name__)
 
-LEVEL_TRANSITION_DELAY = 2.0
-LOW_TIME_SECONDS = 10.0
+LEVEL_TRANSITION_DELAY = 0.0
+LOW_TIME_SECONDS = 9999.0
 
 
 MazeFactory = Callable[
@@ -184,7 +184,7 @@ class GameSession:
             return "Power-up active"
 
         if cheat is Cheat.LOW_TIME:
-            self.game.time_left = min(
+            self.game.time_left = max(
                 self.game.time_left,
                 LOW_TIME_SECONDS,
             )

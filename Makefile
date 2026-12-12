@@ -1,5 +1,4 @@
 PYTHON ?= python3
-UV ?= uv
 MAIN ?= pac-man.py
 CONFIG ?= config.json
 MAZE_WHEEL := mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
@@ -7,10 +6,11 @@ MAZE_WHEEL := mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
 .PHONY: install run debug clean lint lint-strict
 
 install:
-	$(UV) pip install "$(MAZE_WHEEL)"
+	uv sync
+	pip install "$(MAZE_WHEEL)"
 
 run:
-	$(PYTHON) "$(MAIN)" "$(CONFIG)"
+	uv run $(PYTHON) "$(MAIN)" "$(CONFIG)"
 
 debug:
 	$(PYTHON) -m pdb "$(MAIN)" "$(CONFIG)"

@@ -30,7 +30,7 @@ class Scaling:
         return int(width * y)
 
     def text(self, scale: float) -> int:
-        width = self._surface.get_width()
+        width = self._surface.get_height()
         scale /= 100
         return int(width * scale)
 

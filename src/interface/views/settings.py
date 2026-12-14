@@ -1,9 +1,11 @@
 import pygame as pg
 
 from typing import Generator
+from collections import deque
 
 from src.config import InterfaceSettings
 from src.interface.actions.buttons_actions import ButtonAction
+from src.interface.views.menu import Menu
 
 from .view_abstract_base import View, ASSETS_PATH
 from .commands import Commands
@@ -19,10 +21,12 @@ class Settings(View):
         self._fullscreen_param = InterfaceSettings().fullscreen
         self._sound_param = InterfaceSettings().sound
         self._cinematics_param = InterfaceSettings().cinematics
+        self._available_res = deque([mode for mode in pg.display.list_modes()
+                                    if int(mode[1] * (4/3)) == mode[0]])
 
     def _draw_settings(self) -> Generator:
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
-                            self._scale.text(1.5))
+                            self._scale.text(2.1))
 
         while self._running:
 
@@ -76,14 +80,20 @@ class Settings(View):
 
             yield
 
-    def _get_res(self, way: str):
-        available = [mode for mode in pg.display.list_modes()
-                     if int(mode[1] * (4/3)) == mode[0]]
+    def _update_sound(self, volume_adjustment: int):
+
+        if 0 <= self._sound_param + volume_adjustment <= 10:
+            self._sound_param += volume_adjustment
+
+    def _update_res(self, rotation: int) -> None:
+
+        self._available_res.rotate(rotation)
+        self._size_param = self._available_res[0]
 
     def _draw_frame(self) -> Generator:
         surface_w = self._surface.get_width()
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
-                                  self._scale.text(1.6))
+                                  self._scale.text(2.2))
         resolution = title_font.render("Resolution".ljust(25, '.'), True, "white")
         fullscreen = title_font.render("Fullscreen".ljust(25, '.'), True, "white")
         sound = title_font.render("Sound".ljust(25, '.'), True, "white")
@@ -111,8 +121,8 @@ class Settings(View):
             self._scale.size(12, 4.5),
             "Apply",
             self._surface,
-            ViewAction.COMMANDS,
-            self._scale.text(1.7))
+            ButtonAction.APPLY,
+            self._scale.text(2.2))
 
         while self._running:
 
@@ -139,7 +149,7 @@ class Settings(View):
         pos_commands = (pos_center, height)
         pos_exit = (pos_center + 60 + size_commands[0], height)
 
-        self._menu_button_commands = MenuButton(
+        button_commands = MenuButton(
             pos_commands,
             size_commands,
             "Commands",
@@ -147,7 +157,7 @@ class Settings(View):
             ViewAction.COMMANDS,
             color="gray32")
 
-        self._menu_button_exit = MenuButton(
+        button_exit = MenuButton(
             pos_exit,
             size_exit,
             "Return to menu",
@@ -161,7 +171,7 @@ class Settings(View):
             "<",
             self._surface,
             ButtonAction.MINUS_RES,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         arrow_right_res = MenuButton(
             self._scale.pos(80, 32),
@@ -169,7 +179,7 @@ class Settings(View):
             ">",
             self._surface,
             ButtonAction.PLUS_RES,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         arrow_left_fullscreen = MenuButton(
             self._scale.pos(61, 44),
@@ -177,7 +187,7 @@ class Settings(View):
             "<",
             self._surface,
             ButtonAction.SWITCH_FULLSCREEN,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         arrow_right_fullscreen = MenuButton(
             self._scale.pos(80, 44),
@@ -185,7 +195,7 @@ class Settings(View):
             ">",
             self._surface,
             ButtonAction.SWITCH_FULLSCREEN,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         arrow_left_sound = MenuButton(
             self._scale.pos(61, 56),
@@ -193,7 +203,7 @@ class Settings(View):
             "<",
             self._surface,
             ButtonAction.MINUS_SOUND,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         arrow_right_sound = MenuButton(
             self._scale.pos(80, 56),
@@ -201,7 +211,7 @@ class Settings(View):
             ">",
             self._surface,
             ButtonAction.PLUS_SOUND,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         arrow_left_cinematics = MenuButton(
             self._scale.pos(61, 68),
@@ -209,7 +219,7 @@ class Settings(View):
             "<",
             self._surface,
             ButtonAction.SWITCH_CINEMATICS,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         arrow_right_cinematics = MenuButton(
             self._scale.pos(80, 68),
@@ -217,12 +227,12 @@ class Settings(View):
             ">",
             self._surface,
             ButtonAction.SWITCH_CINEMATICS,
-            self._scale.text(1.2))
+            self._scale.text(1.8))
 
         while self._running:
 
-            self._menu_button_commands.render()
-            self._menu_button_exit.render()
+            button_commands.render()
+            button_exit.render()
 
             arrow_left_res.render()
             arrow_right_res.render()
@@ -246,6 +256,32 @@ class Settings(View):
             if event.type == ViewAction.COMMANDS.value:
                 commands = Commands(self._surface)
                 commands.run()
+            if event.type == ButtonAction.MINUS_RES.value:
+                self._update_res(1)
+            if event.type == ButtonAction.PLUS_RES.value:
+                self._update_res(-1)
+            if event.type == ButtonAction.MINUS_SOUND.value:
+                self._update_sound(-1)
+            if event.type == ButtonAction.PLUS_SOUND.value:
+                self._update_sound(1)
+            if event.type == ButtonAction.SWITCH_CINEMATICS.value:
+                self._cinematics_param = not self._cinematics_param
+            if event.type == ButtonAction.SWITCH_FULLSCREEN.value:
+                self._fullscreen_param = not self._fullscreen_param
+            if event.type == ButtonAction.APPLY.value:
+                InterfaceSettings().rewrite(
+                    self._size_param,
+                    self._sound_param,
+                    self._cinematics_param,
+                    self._fullscreen_param
+                )
+                InterfaceSettings().load()
+                if self._fullscreen_param:
+                    self._surface = pg.display.set_mode(InterfaceSettings().size, pg.FULLSCREEN)
+                else:
+                    self._surface = pg.display.set_mode(InterfaceSettings().size)
+                pg.event.post(pg.event.Event(ViewAction.MENU.value))
+                self._running = False
 
     def run(self):
         buttons = self._update_buttons()
@@ -253,7 +289,6 @@ class Settings(View):
         apply = self._update_apply()
         frame = self._draw_frame()
         title = self._draw_title()
-        self._get_res("next")
 
         while self._running:
             self._surface.fill('lightcyan')

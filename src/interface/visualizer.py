@@ -52,7 +52,8 @@ class Window:
 
     def launch(self) -> None:
         """Play the intro and run the main application loop."""
-        self._intro.run()
+        if InterfaceSettings().cinematics:
+            self._intro.run()
         self._get_events()
         if self._running:
             self._menu.run()

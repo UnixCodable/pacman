@@ -8,6 +8,7 @@ dependencies = [
     "pygame>=2.6.1",
     "pyvidplayer2>=0.9.37",
     "mazegenerator",
+    "mypy>=2.4.1",
 ]
 
 [dependency-groups]

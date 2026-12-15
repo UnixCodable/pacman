@@ -368,6 +368,9 @@ class Game:
 
         # Freeze ghosts if the cheat is enabled.
         if self.cheats.enabled and self.cheats.freeze_ghosts:
+
+            self._check_collisions()
+
             return
 
         # Move ghosts, checking for collisions after each one.

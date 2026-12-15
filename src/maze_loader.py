@@ -51,7 +51,7 @@ class MazeGeneration:
     def build_once(self, width: int, height: int, seed: int) -> Maze:
         """Generate one maze and reject malformed or disconnected output."""
         try:
-            import mazegenerator  # type: ignore[import-untyped]
+            import mazegenerator
         except ImportError:
             raise MazeGenerationError("package 'mazegenerator' "
                                       "is not installed")

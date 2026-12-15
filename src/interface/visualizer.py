@@ -1,5 +1,5 @@
 import pygame as pg
-from pyvidplayer2 import Video  # type: ignore[import-untyped]
+from pyvidplayer2 import Video
 
 from src.config import InterfaceSettings
 from .views import Cinematics, Menu, Settings, Leaderboard, Game

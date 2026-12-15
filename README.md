@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by lbordana.*
+*This project has been created as part of the 42 curriculum by rshikder and lbordana.*
 
 # Pac-Man: Ghosts! More ghosts!
 

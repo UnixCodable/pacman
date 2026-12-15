@@ -3,7 +3,6 @@ import pygame as pg
 from typing import Generator
 
 from src.config import InterfaceSettings
-from src.interface.actions.buttons_actions import ButtonAction
 
 from .view_abstract_base import View, ASSETS_PATH
 from ..actions.views_actions import ViewAction
@@ -19,7 +18,7 @@ class Commands(View):
         self._sound_param = InterfaceSettings().sound
         self._cinematics_param = InterfaceSettings().cinematics
 
-    def _draw_keys(self) -> Generator:
+    def _draw_keys(self) -> Generator[None, None, None]:
 
         keys_image = [
             pg.image.load(f"{ASSETS_PATH}/keys/arrow_up.png"),
@@ -49,7 +48,7 @@ class Commands(View):
 
             yield
 
-    def _draw_commands(self) -> Generator:
+    def _draw_commands(self) -> Generator[None, None, None]:
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(1.2))
 
@@ -99,7 +98,7 @@ class Commands(View):
 
             yield
 
-    def _draw_title(self) -> Generator:
+    def _draw_title(self) -> Generator[None, None, None]:
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         title_text = title_font.render("COMMANDS", True, "darkgoldenrod1")
@@ -134,7 +133,7 @@ class Commands(View):
 
             yield
 
-    def _draw_frame(self) -> Generator:
+    def _draw_frame(self) -> Generator[None, None, None]:
         surface_w = self._surface.get_width()
 
         frame_size = self._scale.size(70, 60)
@@ -148,12 +147,15 @@ class Commands(View):
 
             yield
 
-    def _update_buttons(self) -> Generator:
+    def _update_buttons(self) -> Generator[None, None, None]:
         width = self._surface.get_width()
 
         size_return = self._scale.size(25, 5)
 
-        pos_center = ((width / 2) - ((size_return[0]) / 2), self._scale.pos_height(90))
+        pos_center = (
+            (width / 2) - ((size_return[0]) / 2),
+            self._scale.pos_height(90)
+        )
 
         button_return = MenuButton(
             pos_center,
@@ -169,7 +171,7 @@ class Commands(View):
 
             yield
 
-    def _get_events(self):
+    def _get_events(self) -> None:
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -177,7 +179,7 @@ class Commands(View):
             if event.type == ViewAction.EXIT.value:
                 self._running = False
 
-    def run(self):
+    def run(self) -> None:
         buttons = self._update_buttons()
         commands = self._draw_commands()
         keys = self._draw_keys()

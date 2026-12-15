@@ -334,6 +334,12 @@ class ConfigParser:
 
 
 class InterfaceSettings:
+    _width: int
+    _height: int
+    _sound: int
+    _cinematics: bool
+    _fullscreen: bool
+
     @property
     def size(cls) -> tuple[int, int]:
         return (cls._width, cls._height)
@@ -351,7 +357,7 @@ class InterfaceSettings:
         return cls._fullscreen
 
     @classmethod
-    def load(cls):
+    def load(cls) -> None:
         try:
             with open("interface_settings.json", "r") as file:
                 settings = json.load(file)
@@ -365,10 +371,10 @@ class InterfaceSettings:
 
     @classmethod
     def rewrite(cls,
-                resolution: list[int, int],
+                resolution: tuple[int, int] | list[int],
                 sound: int,
                 cinematics: bool,
-                fullscreen: bool):
+                fullscreen: bool) -> None:
         with open("interface_settings.json", "w") as file:
             json.dump({"resolution": resolution,
                        "sound": sound,

@@ -14,7 +14,7 @@ class Leaderboard(View):
         self._running = True
         self._table = HighscoreTable("highscores.json")
 
-    def _draw_title(self) -> Generator:
+    def _draw_title(self) -> Generator[None, None, None]:
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         title_text = title_font.render("LEADERBOARD", True, "darkgoldenrod1")
@@ -50,7 +50,7 @@ class Leaderboard(View):
 
             yield
 
-    def _update_buttons(self) -> Generator:
+    def _update_buttons(self) -> Generator[None, None, None]:
         width = self._surface.get_width()
         height = self._scale.pos_height(80)
 
@@ -72,7 +72,7 @@ class Leaderboard(View):
 
             yield
 
-    def _draw_scores(self):
+    def _draw_scores(self) -> Generator[None, None, None]:
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(1.8))
         while self._running:
@@ -88,7 +88,7 @@ class Leaderboard(View):
                                    (pos_w, self._scale.pos_height(33) + pos))
             yield
 
-    def _get_events(self):
+    def _get_events(self) -> None:
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -97,7 +97,7 @@ class Leaderboard(View):
             if event.type == ViewAction.EXIT.value:
                 self._running = False
 
-    def run(self):
+    def run(self) -> None:
         title = self._draw_title()
         buttons = self._update_buttons()
         scores = self._draw_scores()

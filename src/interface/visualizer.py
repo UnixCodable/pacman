@@ -1,6 +1,5 @@
 import pygame as pg
-import sys
-from pyvidplayer2 import Video
+from pyvidplayer2 import Video  # type: ignore[import-untyped]
 
 from src.config import InterfaceSettings
 from .views import Cinematics, Menu, Settings, Leaderboard, Game
@@ -11,11 +10,12 @@ pg.display.set_caption("Pacman: 44 years later")
 
 
 class Window:
-    def __init__(self):
+    def __init__(self) -> None:
         InterfaceSettings.load()
 
         if InterfaceSettings().fullscreen:
-            self._surface = pg.display.set_mode(InterfaceSettings().size, pg.FULLSCREEN)
+            self._surface = pg.display.set_mode(
+                InterfaceSettings().size, pg.FULLSCREEN)
         else:
             self._surface = pg.display.set_mode(InterfaceSettings().size)
         self._running = True
@@ -25,7 +25,7 @@ class Window:
         )
         self._menu = Menu(self._surface)
 
-    def _get_events(self):
+    def _get_events(self) -> None:
         for event in pg.event.get():
             if event.type == ViewAction.SETTINGS.value:
                 self._settings = Settings(self._surface)

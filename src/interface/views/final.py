@@ -19,7 +19,7 @@ class Final(View):
         self._won = won
         self._table = HighscoreTable("highscores.json")
 
-    def _basic_view(self) -> Generator:
+    def _basic_view(self) -> Generator[None, None, None]:
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         if self._won:
@@ -58,8 +58,8 @@ class Final(View):
 
             yield
 
-    def _add_to_highscores(self):
-        name = []
+    def _add_to_highscores(self) -> Generator[None, None, None]:
+        name: list[str] = []
         name_entered = False
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(3))
@@ -97,7 +97,7 @@ class Final(View):
             self._surface.blit(text, (pos_w, pos_h))
             yield
 
-    def _cheaters_word(self):
+    def _cheaters_word(self) -> Generator[None, None, None]:
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(1.7))
         text = font.render("Cheaters don't deserve to be on any leaderboard",
@@ -110,7 +110,7 @@ class Final(View):
             self._surface.blit(text, (pos_w, pos_h))
             yield
 
-    def _update_buttons(self) -> Generator:
+    def _update_buttons(self) -> Generator[None, None, None]:
         width = self._surface.get_width()
         height = self._scale.pos_height(70)
 
@@ -143,7 +143,7 @@ class Final(View):
 
             yield
 
-    def _get_events(self):
+    def _get_events(self) -> None:
         for event in pg.event.get(exclude=pg.KEYDOWN):
             if event.type == pg.QUIT or event.type == ViewAction.EXIT.value:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -155,7 +155,7 @@ class Final(View):
                 leaderboard = Leaderboard(self._surface)
                 leaderboard.run()
 
-    def run(self):
+    def run(self) -> None:
         basic_view = self._basic_view()
         add_to_highscores = self._add_to_highscores()
         cheaters_word = self._cheaters_word()

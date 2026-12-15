@@ -9,6 +9,7 @@ dependencies = [
     "pyvidplayer2>=0.9.37",
     "mazegenerator",
     "mypy>=2.4.1",
+    "flake8>=7.5.0",
 ]
 
 [dependency-groups]

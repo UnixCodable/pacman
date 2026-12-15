@@ -5,7 +5,6 @@ from collections import deque
 
 from src.config import InterfaceSettings
 from src.interface.actions.buttons_actions import ButtonAction
-from src.interface.views.menu import Menu
 
 from .view_abstract_base import View, ASSETS_PATH
 from .commands import Commands
@@ -24,7 +23,7 @@ class Settings(View):
         self._available_res = deque([mode for mode in pg.display.list_modes()
                                     if int(mode[1] * (4/3)) == mode[0]])
 
-    def _draw_settings(self) -> Generator:
+    def _draw_settings(self) -> Generator[None, None, None]:
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(2.1))
 
@@ -45,7 +44,7 @@ class Settings(View):
 
             yield
 
-    def _draw_title(self) -> Generator:
+    def _draw_title(self) -> Generator[None, None, None]:
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         title_text = title_font.render("SETTINGS", True, "darkgoldenrod1")
@@ -80,7 +79,7 @@ class Settings(View):
 
             yield
 
-    def _update_sound(self, volume_adjustment: int):
+    def _update_sound(self, volume_adjustment: int) -> None:
 
         if 0 <= self._sound_param + volume_adjustment <= 10:
             self._sound_param += volume_adjustment
@@ -90,14 +89,18 @@ class Settings(View):
         self._available_res.rotate(rotation)
         self._size_param = self._available_res[0]
 
-    def _draw_frame(self) -> Generator:
+    def _draw_frame(self) -> Generator[None, None, None]:
         surface_w = self._surface.get_width()
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(2.2))
-        resolution = title_font.render("Resolution".ljust(25, '.'), True, "white")
-        fullscreen = title_font.render("Fullscreen".ljust(25, '.'), True, "white")
-        sound = title_font.render("Sound".ljust(25, '.'), True, "white")
-        cinematics = title_font.render("Cinematics".ljust(25, '.'), True, "white")
+        resolution = title_font.render(
+            "Resolution".ljust(25, '.'), True, "white")
+        fullscreen = title_font.render(
+            "Fullscreen".ljust(25, '.'), True, "white")
+        sound = title_font.render(
+            "Sound".ljust(25, '.'), True, "white")
+        cinematics = title_font.render(
+            "Cinematics".ljust(25, '.'), True, "white")
 
         frame_size = self._scale.size(70, 60)
         frame_pos = (surface_w / 2 - frame_size[0] / 2,
@@ -115,7 +118,7 @@ class Settings(View):
 
             yield
 
-    def _update_apply(self) -> Generator:
+    def _update_apply(self) -> Generator[None, None, None]:
         apply_button = MenuButton(
             self._scale.pos(70, 78),
             self._scale.size(12, 4.5),
@@ -138,7 +141,7 @@ class Settings(View):
 
             yield
 
-    def _update_buttons(self) -> Generator:
+    def _update_buttons(self) -> Generator[None, None, None]:
         width = self._surface.get_width()
         height = self._scale.pos_height(90)
 
@@ -245,7 +248,7 @@ class Settings(View):
 
             yield
 
-    def _get_events(self):
+    def _get_events(self) -> None:
         for event in pg.event.get():
             if event.type == pg.QUIT or event.type == ViewAction.EXIT.value:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -277,13 +280,15 @@ class Settings(View):
                 )
                 InterfaceSettings().load()
                 if self._fullscreen_param:
-                    self._surface = pg.display.set_mode(InterfaceSettings().size, pg.FULLSCREEN)
+                    self._surface = pg.display.set_mode(
+                        InterfaceSettings().size, pg.FULLSCREEN)
                 else:
-                    self._surface = pg.display.set_mode(InterfaceSettings().size)
+                    self._surface = pg.display.set_mode(
+                        InterfaceSettings().size)
                 pg.event.post(pg.event.Event(ViewAction.MENU.value))
                 self._running = False
 
-    def run(self):
+    def run(self) -> None:
         buttons = self._update_buttons()
         settings = self._draw_settings()
         apply = self._update_apply()

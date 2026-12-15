@@ -23,7 +23,7 @@ def configure_logging() -> None:
 def load_ui_runner() -> UIRunner | None:
     """Load the graphical interface without hiding missing dependencies."""
     try:
-        import src.ui
+        import src.ui  # type: ignore[import-not-found]
     except ModuleNotFoundError as error:
         if error.name == "pacman.ui":
             return None

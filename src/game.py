@@ -6,7 +6,7 @@ from enum import Enum, auto
 
 from src.cheats import SPEED_BOOST_FACTOR, Cheats
 from src.entities import Player
-from src.ghost import FRIGHTENED_SLOWDOWN, TIME_EPSILON, Ghost
+from src.ghost import TIME_EPSILON, Ghost
 from src.maze import Coordinate, Direction, Maze
 
 
@@ -228,7 +228,7 @@ class Game:
         accumulator: float,
         interval: float,
     ) -> tuple[float, float]:
-        """Return where the sprite really is, in cells, as the view draws it."""
+        """Return the sprite's real cell position."""
 
         if direction is None:
             return float(cell[0]), float(cell[1])
@@ -335,7 +335,7 @@ class Game:
             if (self._accumulator < TIME_EPSILON
                     and self.maze.can_move(*self.player.position,
                                            self.player.desired)):
-                # On a cell centre: just turn round, there is nothing to mirror.
+                # On a cell centre: just turn around.
                 self.player.direction = self.player.desired
                 self.player.desired = None
 

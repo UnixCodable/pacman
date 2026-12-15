@@ -57,7 +57,7 @@ class Game(View):
 
         return n_pos
 
-    def _draw_pellets(self):
+    def _draw_pellets(self) -> Generator[None, None, None]:
         pellet_frame = pg.image.load(f'{ASSETS_PATH}/items/tile_0009.png')
         power_frame = pg.image.load(f'{ASSETS_PATH}/items/tile_0010.png')
         pellet_frame = pellet_frame.convert_alpha()
@@ -81,7 +81,8 @@ class Game(View):
 
             yield
 
-    def _draw_ghost(self, maze: pg.Surface, ghost_number: int):
+    def _draw_ghost(self, maze: pg.Surface,
+                    ghost_number: int) -> Generator[None, None, None]:
 
         ghost = [
             pg.image.load(f'{ASSETS_PATH}/ghost/{ghost_number}/tile_0001.png'),
@@ -167,7 +168,7 @@ class Game(View):
 
             yield
 
-    def _draw_pacman(self, maze: pg.Surface):
+    def _draw_pacman(self, maze: pg.Surface) -> Generator[None, None, None]:
         pacman = [
             pg.transform.scale(
                 pg.image.load(f'{ASSETS_PATH}/pacman/tile_0001.png'),
@@ -317,7 +318,7 @@ class Game(View):
 
         return surface
 
-    def _update_hud(self, maze: pg.Surface) -> Generator:
+    def _update_hud(self, maze: pg.Surface) -> Generator[None, None, None]:
         maze_width = maze.get_width()
         screen_width = self._surface.get_width()
         screen_height = self._surface.get_height()
@@ -364,28 +365,67 @@ class Game(View):
             if self._session.cheats.enabled:
                 pg.draw.rect(self._surface, "gray30", cheats_panel, 0, 20)
                 pg.draw.rect(self._surface, "darkorchid4", cheats_panel, 5, 20)
-                pg.draw.line(self._surface, "darkorchid4", (maze_width + 30, self._scale.pos_height(46)), (screen_width, self._scale.pos_height(46)), 5)
-                title = second_font.render(f"CHEATS PANEL", True, "white")
-                invincible_status = "On" if self._session.cheats.invincible else "Off"
-                invincible = third_font.render("Invicibility".ljust(18, '.') + invincible_status, True, "white")
-                freeze_status = "On" if self._session.cheats.freeze_ghosts else "Off"
-                freeze = third_font.render("Freezed ghosts".ljust(18, '.') + freeze_status, True, "white")
-                speed_status = "On" if self._session.cheats.speed_boost else "Off"
-                speed = third_font.render("Speed boost".ljust(18, '.') + speed_status, True, "white")
-                life = third_font.render("Given lives".ljust(18, '.') + str(self._given_lives), True, "white")
-                skipped = third_font.render("Skipped levels".ljust(18, '.') + str(self._skipped_level), True, "white")
-                power = third_font.render("Given powers".ljust(18, '.') + str(self._powered_up), True, "white")
-                self._surface.blit(title, (maze_width + 45, self._scale.pos_height(41)))
-                self._surface.blit(invincible, (maze_width + 45, self._scale.pos_height(50)))
-                self._surface.blit(freeze, (maze_width + 45, self._scale.pos_height(55)))
-                self._surface.blit(speed, (maze_width + 45, self._scale.pos_height(60)))
-                self._surface.blit(life, (maze_width + 45, self._scale.pos_height(65)))
-                self._surface.blit(skipped, (maze_width + 45, self._scale.pos_height(70)))
-                self._surface.blit(power, (maze_width + 45, self._scale.pos_height(75)))
+                pg.draw.line(
+                    self._surface,
+                    "darkorchid4",
+                    (maze_width + 30, self._scale.pos_height(46)),
+                    (screen_width, self._scale.pos_height(46)),
+                    5,
+                )
+                title = second_font.render("CHEATS PANEL", True, "white")
+                invincible_status = (
+                    "On" if self._session.cheats.invincible else "Off"
+                )
+                invincible = third_font.render(
+                    "Invicibility".ljust(18, '.') + invincible_status,
+                    True, "white"
+                )
+                freeze_status = (
+                    "On" if self._session.cheats.freeze_ghosts else "Off"
+                )
+                freeze = third_font.render(
+                    "Freezed ghosts".ljust(18, '.') + freeze_status,
+                    True, "white"
+                )
+                speed_status = (
+                    "On" if self._session.cheats.speed_boost else "Off"
+                )
+                speed = third_font.render(
+                    "Speed boost".ljust(18, '.') + speed_status,
+                    True, "white"
+                )
+                life = third_font.render(
+                    "Given lives".ljust(18, '.') + str(self._given_lives),
+                    True, "white"
+                )
+                skipped = third_font.render(
+                    "Skipped levels".ljust(18, '.')
+                    + str(self._skipped_level),
+                    True, "white"
+                )
+                power = third_font.render(
+                    "Given powers".ljust(18, '.') + str(self._powered_up),
+                    True, "white"
+                )
+                self._surface.blit(
+                    title, (maze_width + 45, self._scale.pos_height(41)))
+                self._surface.blit(
+                    invincible,
+                    (maze_width + 45, self._scale.pos_height(50)))
+                self._surface.blit(
+                    freeze, (maze_width + 45, self._scale.pos_height(55)))
+                self._surface.blit(
+                    speed, (maze_width + 45, self._scale.pos_height(60)))
+                self._surface.blit(
+                    life, (maze_width + 45, self._scale.pos_height(65)))
+                self._surface.blit(
+                    skipped, (maze_width + 45, self._scale.pos_height(70)))
+                self._surface.blit(
+                    power, (maze_width + 45, self._scale.pos_height(75)))
 
             yield
 
-    def _pause_menu(self) -> Generator:
+    def _pause_menu(self) -> Generator[None, None, None]:
         x, y = self._scale.size(50, 70)
         surface_w = self._surface.get_width()
         surface_h = self._surface.get_height()
@@ -461,7 +501,7 @@ class Game(View):
 
             yield
 
-    def _get_events(self):
+    def _get_events(self) -> None:
         # while self._running:
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -514,7 +554,7 @@ class Game(View):
                 if event.key == pg.K_ESCAPE:
                     self._session.toggle_pause()
 
-    def run(self):
+    def run(self) -> None:
 
         state = self._session.game.state
         pg.mixer.Channel(2).play(self._sound, loops=10000)
@@ -553,8 +593,8 @@ class Game(View):
                 self._surface.blit(maze, (0, 0))
                 next(hud)
                 next(pellet)
-                for ghost in ghosts:
-                    next(ghost)
+                for ghost_gen in ghosts:
+                    next(ghost_gen)
                 next(pacman)
                 if state == GameState.PAUSED:
                     next(pause_menu)

@@ -1,5 +1,3 @@
-from pydoc import text
-
 import pygame as pg
 
 from enum import Enum
@@ -13,7 +11,7 @@ class Button(ABC):
     """An abstract class for creating pygame buttons
     """
     def __init__(self,
-                 pos: tuple[int, int],
+                 pos: tuple[float, float],
                  tag: str,
                  surface: pg.Surface,
                  dimensions: tuple[int, int],
@@ -41,13 +39,13 @@ class Button(ABC):
 
 class MenuButton(Button):
     def __init__(self,
-                 pos: tuple[int, int],
+                 pos: tuple[float, float],
                  dimensions: tuple[int, int],
                  tag: str,
                  surface: pg.Surface,
                  action: Enum,
-                 text_size: float = 0,
-                 color: pg.Color = "white") -> None:
+                 text_size: int = 0,
+                 color: pg.Color | str = "white") -> None:
 
         super().__init__(pos, tag, surface, dimensions, action)
 

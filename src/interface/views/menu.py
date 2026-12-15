@@ -18,7 +18,7 @@ class Menu(View):
         self._sound = pg.mixer.Sound("src/interface/assets/sounds/menu.mp3")
         self._sound.set_volume(InterfaceSettings().sound / 10)
 
-    def _animated_background(self) -> Generator:
+    def _animated_background(self) -> Generator[None, None, None]:
 
         frame_size = self._scale.size(40, 70)
         frame_pos = (self._surface.get_width() / 2 - frame_size[0] / 2,
@@ -54,7 +54,7 @@ class Menu(View):
 
             yield
 
-    def _get_events(self):
+    def _get_events(self) -> None:
         for event in pg.event.get(exclude=(pg.KEYUP, pg.MOUSEBUTTONUP)):
             if event.type == pg.QUIT:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -115,7 +115,7 @@ class Menu(View):
             self._surface,
             ViewAction.EXIT)
 
-    def run(self):
+    def run(self) -> None:
 
         pg.mixer.Channel(2).play(self._sound, loops=10000)
         background = self._animated_background()

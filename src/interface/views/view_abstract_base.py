@@ -15,9 +15,9 @@ class View(ABC):
         self._scale = Scaling(self._surface)
 
     @abstractmethod
-    def _get_events(self):
+    def _get_events(self) -> None:
         pass
 
     @abstractmethod
-    def run(self):
+    def run(self) -> None:
         pass

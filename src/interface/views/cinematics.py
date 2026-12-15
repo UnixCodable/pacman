@@ -1,6 +1,6 @@
 import pygame as pg
 
-from pyvidplayer2 import Video
+from pyvidplayer2 import Video  # type: ignore[import-untyped]
 
 from .view_abstract_base import View
 from ..actions.views_actions import ViewAction

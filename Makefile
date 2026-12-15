@@ -21,9 +21,12 @@ clean:
 
 lint:
 	flake8 src/
-	mypy src/ --warn-return-any --warn-unused-ignores --ignore-missing-imports \
-		--disallow-untyped-defs --check-untyped-defs
+	flake8 pac-man.py
+	mypy src/ --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	mypy pac-man.py --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	flake8 .
-	mypy . --strict
+	flake8 src/
+	flake8 pac-man.py
+	mypy src/ --strict
+	mypy pac-man.py --strict

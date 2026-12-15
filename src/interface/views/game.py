@@ -19,8 +19,10 @@ from ...ghost import FRIGHTENED_SLOWDOWN
 
 
 class Game(View):
+    """Render and control the main gameplay view."""
 
     def __init__(self, surface: pg.Surface):
+        """Create the game view with a config and session."""
 
         super().__init__(surface)
 
@@ -40,6 +42,7 @@ class Game(View):
                   direction: Direction | None,
                   accumulator: float,
                   time_interval: float) -> tuple[float, float]:
+        """Interpolate a sprite position between cells."""
 
         case_interval = self._tile_size * 2
         interval = case_interval * (accumulator / time_interval)
@@ -58,6 +61,7 @@ class Game(View):
         return n_pos
 
     def _draw_pellets(self) -> Generator[None, None, None]:
+        """Draw the remaining pacgums and super pacgums."""
         pellet_frame = pg.image.load(f'{ASSETS_PATH}/items/tile_0009.png')
         power_frame = pg.image.load(f'{ASSETS_PATH}/items/tile_0010.png')
         pellet_frame = pellet_frame.convert_alpha()
@@ -83,6 +87,7 @@ class Game(View):
 
     def _draw_ghost(self, maze: pg.Surface,
                     ghost_number: int) -> Generator[None, None, None]:
+        """Animate and draw one ghost with its face or frightened state."""
 
         ghost = [
             pg.image.load(f'{ASSETS_PATH}/ghost/{ghost_number}/tile_0001.png'),
@@ -169,6 +174,7 @@ class Game(View):
             yield
 
     def _draw_pacman(self, maze: pg.Surface) -> Generator[None, None, None]:
+        """Animate and draw Pac-Man in its current direction."""
         pacman = [
             pg.transform.scale(
                 pg.image.load(f'{ASSETS_PATH}/pacman/tile_0001.png'),
@@ -225,6 +231,7 @@ class Game(View):
             yield
 
     def _draw_maze(self) -> pg.Surface:
+        """Build and scale the maze surface from its walls."""
         width = self._session.game.maze.width
         height = self._session.game.maze.height
 
@@ -319,6 +326,7 @@ class Game(View):
         return surface
 
     def _update_hud(self, maze: pg.Surface) -> Generator[None, None, None]:
+        """Draw the score, time, lives, level, and cheats panel."""
         maze_width = maze.get_width()
         screen_width = self._surface.get_width()
         screen_height = self._surface.get_height()
@@ -426,6 +434,7 @@ class Game(View):
             yield
 
     def _pause_menu(self) -> Generator[None, None, None]:
+        """Draw the pause menu overlay and its buttons."""
         x, y = self._scale.size(50, 70)
         surface_w = self._surface.get_width()
         surface_h = self._surface.get_height()
@@ -502,6 +511,7 @@ class Game(View):
             yield
 
     def _get_events(self) -> None:
+        """Handle gameplay input, pause, cheats, and commands events."""
         # while self._running:
         for event in pg.event.get():
             if event.type == pg.QUIT:
@@ -555,6 +565,7 @@ class Game(View):
                     self._session.toggle_pause()
 
     def run(self) -> None:
+        """Run the gameplay loop until the session ends or leaves."""
 
         state = self._session.game.state
         pg.mixer.Channel(2).play(self._sound, loops=10000)

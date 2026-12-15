@@ -7,6 +7,7 @@ from ..actions.views_actions import ViewAction
 
 
 class Cinematics(View):
+    """Play an intro or outro video on the game surface."""
 
     def __init__(self,
                  video: Video,
@@ -14,6 +15,7 @@ class Cinematics(View):
                  speed: float = 1,
                  begin_frame: int = 1,
                  end_frame: int | None = None):
+        """Prepare playback for the given surface and frame range."""
 
         super().__init__(surface)
 
@@ -23,6 +25,7 @@ class Cinematics(View):
         self._end_frame = end_frame if end_frame else 0
 
     def _get_events(self) -> None:
+        """Handle quit requests and Escape skips during playback."""
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 self._video.stop()
@@ -36,6 +39,7 @@ class Cinematics(View):
                     self._video.seek_frame(self._video.frame_count - 2)
 
     def run(self) -> None:
+        """Play the video until it ends or the view stops."""
         self._video.resize(self._surface.get_size())
         while self._running:
             if self._video.frame == self._end_frame:

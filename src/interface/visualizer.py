@@ -10,7 +10,10 @@ pg.display.set_caption("Pacman: 44 years later")
 
 
 class Window:
+    """Own the application window and switch between views."""
+
     def __init__(self) -> None:
+        """Initialise the display, intro cinematic, and menu."""
         InterfaceSettings.load()
 
         if InterfaceSettings().fullscreen:
@@ -26,6 +29,7 @@ class Window:
         self._menu = Menu(self._surface)
 
     def _get_events(self) -> None:
+        """Dispatch global view actions to the matching views."""
         for event in pg.event.get():
             if event.type == ViewAction.SETTINGS.value:
                 self._settings = Settings(self._surface)
@@ -47,6 +51,7 @@ class Window:
                 break
 
     def launch(self) -> None:
+        """Play the intro and run the main application loop."""
         self._intro.run()
         self._get_events()
         self._menu.run()

@@ -138,6 +138,7 @@ class Maze:
 
     def mid_corners(self) -> tuple[Coordinate, Coordinate, Coordinate,
                                    Coordinate]:
+        """Return the middle cells of each outer edge."""
         half_top = (int(self.width / 2), 0)
         half_bottom = (int(self.width / 2), self.height - 1)
         half_left = (0, int(self.height / 2))

@@ -16,7 +16,7 @@ class Button(ABC):
                  surface: pg.Surface,
                  dimensions: tuple[int, int],
                  action: Enum) -> None:
-
+        """Store the button label, position, surface, and action."""
         self._tag = tag
         self._action = action
         self._surface = surface
@@ -30,14 +30,18 @@ class Button(ABC):
 
     @abstractmethod
     def render(self) -> None:
+        """Draw the button on its surface."""
         pass
 
     @abstractmethod
     def _collide(self) -> None:
+        """Update hover and click state for the button."""
         pass
 
 
 class MenuButton(Button):
+    """A clickable menu button that renders text and plays hover sounds."""
+
     def __init__(self,
                  pos: tuple[float, float],
                  dimensions: tuple[int, int],
@@ -46,7 +50,7 @@ class MenuButton(Button):
                  action: Enum,
                  text_size: int = 0,
                  color: pg.Color | str = "white") -> None:
-
+        """Create a menu button with its own font, colours, and hover sound."""
         super().__init__(pos, tag, surface, dimensions, action)
 
         if text_size == 0:
@@ -59,7 +63,7 @@ class MenuButton(Button):
         self._sound.set_volume(InterfaceSettings().sound / 10)
 
     def render(self) -> None:
-
+        """Draw the button text and refresh its hover state."""
         self._collide()
 
         center_text = ((self._rect.width - self._text.get_width()) / 2,
@@ -70,6 +74,7 @@ class MenuButton(Button):
                             self._pos[1] + center_text[1]))
 
     def _collide(self) -> None:
+        """Handle hover highlighting and left-click actions."""
         mouse = pg.mouse.get_pos()
 
         if self._rect.collidepoint(mouse):

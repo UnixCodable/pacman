@@ -12,7 +12,10 @@ from ...highscores import HighscoreTable
 
 
 class Final(View):
+    """Display the victory or game-over screen and record scores."""
+
     def __init__(self, surface: pg.Surface, session: GameSession, won: bool):
+        """Create the end screen for the given session result."""
         super().__init__(surface)
         self._running = True
         self._session = session
@@ -20,6 +23,7 @@ class Final(View):
         self._table = HighscoreTable("highscores.json")
 
     def _basic_view(self) -> Generator[None, None, None]:
+        """Draw the animated victory or game-over background."""
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         if self._won:
@@ -59,6 +63,7 @@ class Final(View):
             yield
 
     def _add_to_highscores(self) -> Generator[None, None, None]:
+        """Prompt for a name and save the session score."""
         name: list[str] = []
         name_entered = False
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
@@ -98,6 +103,7 @@ class Final(View):
             yield
 
     def _cheaters_word(self) -> Generator[None, None, None]:
+        """Show a message refusing leaderboard entry for cheaters."""
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(1.7))
         text = font.render("Cheaters don't deserve to be on any leaderboard",
@@ -111,6 +117,7 @@ class Final(View):
             yield
 
     def _update_buttons(self) -> Generator[None, None, None]:
+        """Draw the leaderboard and menu buttons."""
         width = self._surface.get_width()
         height = self._scale.pos_height(70)
 
@@ -144,6 +151,7 @@ class Final(View):
             yield
 
     def _get_events(self) -> None:
+        """Handle quit, menu, exit, and leaderboard events."""
         for event in pg.event.get(exclude=pg.KEYDOWN):
             if event.type == pg.QUIT or event.type == ViewAction.EXIT.value:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -156,6 +164,7 @@ class Final(View):
                 leaderboard.run()
 
     def run(self) -> None:
+        """Run the end screen until the view closes."""
         basic_view = self._basic_view()
         add_to_highscores = self._add_to_highscores()
         cheaters_word = self._cheaters_word()

@@ -334,6 +334,7 @@ class ConfigParser:
 
 
 class InterfaceSettings:
+    """Class-level access to the persisted interface settings."""
     _width: int
     _height: int
     _sound: int
@@ -342,22 +343,27 @@ class InterfaceSettings:
 
     @property
     def size(cls) -> tuple[int, int]:
+        """Return the configured screen size."""
         return (cls._width, cls._height)
 
     @property
     def sound(cls) -> int:
+        """Return the configured sound level."""
         return cls._sound
 
     @property
     def cinematics(cls) -> bool:
+        """Return whether cinematics are enabled."""
         return cls._cinematics
 
     @property
     def fullscreen(cls) -> bool:
+        """Return whether fullscreen mode is enabled."""
         return cls._fullscreen
 
     @classmethod
     def load(cls) -> None:
+        """Load settings from disk, rewriting defaults on failure."""
         try:
             with open("interface_settings.json", "r") as file:
                 settings = json.load(file)
@@ -375,6 +381,7 @@ class InterfaceSettings:
                 sound: int,
                 cinematics: bool,
                 fullscreen: bool) -> None:
+        """Write the given settings to disk and update the cache."""
         with open("interface_settings.json", "w") as file:
             json.dump({"resolution": resolution,
                        "sound": sound,

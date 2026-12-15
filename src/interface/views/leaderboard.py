@@ -9,12 +9,16 @@ from ...highscores import HighscoreTable
 
 
 class Leaderboard(View):
+    """Display the saved high-score table."""
+
     def __init__(self, surface: pg.Surface):
+        """Create the leaderboard view and load saved scores."""
         super().__init__(surface)
         self._running = True
         self._table = HighscoreTable("highscores.json")
 
     def _draw_title(self) -> Generator[None, None, None]:
+        """Draw the animated leaderboard title."""
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         title_text = title_font.render("LEADERBOARD", True, "darkgoldenrod1")
@@ -51,6 +55,7 @@ class Leaderboard(View):
             yield
 
     def _update_buttons(self) -> Generator[None, None, None]:
+        """Draw the return button."""
         width = self._surface.get_width()
         height = self._scale.pos_height(80)
 
@@ -73,6 +78,7 @@ class Leaderboard(View):
             yield
 
     def _draw_scores(self) -> Generator[None, None, None]:
+        """Draw each stored high-score entry."""
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(1.8))
         while self._running:
@@ -89,6 +95,7 @@ class Leaderboard(View):
             yield
 
     def _get_events(self) -> None:
+        """Handle quit and exit events for the leaderboard."""
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -98,6 +105,7 @@ class Leaderboard(View):
                 self._running = False
 
     def run(self) -> None:
+        """Run the leaderboard screen until the view closes."""
         title = self._draw_title()
         buttons = self._update_buttons()
         scores = self._draw_scores()

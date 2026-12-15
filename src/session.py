@@ -47,6 +47,7 @@ class GameSession:
         maze_factory: MazeFactory = default_maze_factory,
         rng: random.Random | None = None,
     ) -> None:
+        """Validate the config and create the first level."""
         if not config.levels:
             raise ValueError(
                 "A game session must contain at least one level."

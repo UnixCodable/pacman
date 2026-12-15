@@ -10,7 +10,10 @@ from ..buttons import MenuButton
 
 
 class Commands(View):
+    """Display the game controls and cheat commands."""
+
     def __init__(self, surface: pg.Surface):
+        """Create the commands view with current interface settings."""
         super().__init__(surface)
         self._running = True
         self._size_param = InterfaceSettings().size
@@ -19,6 +22,7 @@ class Commands(View):
         self._cinematics_param = InterfaceSettings().cinematics
 
     def _draw_keys(self) -> Generator[None, None, None]:
+        """Draw the key icons for controls and cheats."""
 
         keys_image = [
             pg.image.load(f"{ASSETS_PATH}/keys/arrow_up.png"),
@@ -49,6 +53,7 @@ class Commands(View):
             yield
 
     def _draw_commands(self) -> Generator[None, None, None]:
+        """Draw the text descriptions for controls and cheats."""
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(1.2))
 
@@ -99,6 +104,7 @@ class Commands(View):
             yield
 
     def _draw_title(self) -> Generator[None, None, None]:
+        """Draw the animated commands title."""
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         title_text = title_font.render("COMMANDS", True, "darkgoldenrod1")
@@ -134,6 +140,7 @@ class Commands(View):
             yield
 
     def _draw_frame(self) -> Generator[None, None, None]:
+        """Draw the panel frame behind the commands."""
         surface_w = self._surface.get_width()
 
         frame_size = self._scale.size(70, 60)
@@ -148,6 +155,7 @@ class Commands(View):
             yield
 
     def _update_buttons(self) -> Generator[None, None, None]:
+        """Draw the return button."""
         width = self._surface.get_width()
 
         size_return = self._scale.size(25, 5)
@@ -172,6 +180,7 @@ class Commands(View):
             yield
 
     def _get_events(self) -> None:
+        """Handle quit and exit events for the commands view."""
         for event in pg.event.get():
             if event.type == pg.QUIT:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -180,6 +189,7 @@ class Commands(View):
                 self._running = False
 
     def run(self) -> None:
+        """Run the commands screen until the view closes."""
         buttons = self._update_buttons()
         commands = self._draw_commands()
         keys = self._draw_keys()

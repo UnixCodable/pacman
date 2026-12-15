@@ -13,7 +13,10 @@ from ..buttons import MenuButton
 
 
 class Settings(View):
+    """Display and modify the interface settings."""
+
     def __init__(self, surface: pg.Surface):
+        """Create the settings view from current interface settings."""
         super().__init__(surface)
         self._running = True
         self._size_param = InterfaceSettings().size
@@ -24,6 +27,7 @@ class Settings(View):
                                     if int(mode[1] * (4/3)) == mode[0]])
 
     def _draw_settings(self) -> Generator[None, None, None]:
+        """Draw the current setting values."""
         font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                             self._scale.text(2.1))
 
@@ -45,6 +49,7 @@ class Settings(View):
             yield
 
     def _draw_title(self) -> Generator[None, None, None]:
+        """Draw the animated settings title."""
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(7))
         title_text = title_font.render("SETTINGS", True, "darkgoldenrod1")
@@ -80,16 +85,19 @@ class Settings(View):
             yield
 
     def _update_sound(self, volume_adjustment: int) -> None:
+        """Adjust the sound level within its valid range."""
 
         if 0 <= self._sound_param + volume_adjustment <= 10:
             self._sound_param += volume_adjustment
 
     def _update_res(self, rotation: int) -> None:
+        """Cycle through the available resolutions."""
 
         self._available_res.rotate(rotation)
         self._size_param = self._available_res[0]
 
     def _draw_frame(self) -> Generator[None, None, None]:
+        """Draw the settings panel frame and labels."""
         surface_w = self._surface.get_width()
         title_font = pg.font.Font(f"{ASSETS_PATH}/fonts/Emulogic.ttf",
                                   self._scale.text(2.2))
@@ -119,6 +127,7 @@ class Settings(View):
             yield
 
     def _update_apply(self) -> Generator[None, None, None]:
+        """Draw the apply button when settings have changed."""
         apply_button = MenuButton(
             self._scale.pos(70, 78),
             self._scale.size(12, 4.5),
@@ -142,6 +151,7 @@ class Settings(View):
             yield
 
     def _update_buttons(self) -> Generator[None, None, None]:
+        """Create and draw all settings controls."""
         width = self._surface.get_width()
         height = self._scale.pos_height(90)
 
@@ -249,6 +259,7 @@ class Settings(View):
             yield
 
     def _get_events(self) -> None:
+        """Handle settings controls and navigation events."""
         for event in pg.event.get():
             if event.type == pg.QUIT or event.type == ViewAction.EXIT.value:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -289,6 +300,7 @@ class Settings(View):
                 self._running = False
 
     def run(self) -> None:
+        """Run the settings screen until the view closes."""
         buttons = self._update_buttons()
         settings = self._draw_settings()
         apply = self._update_apply()

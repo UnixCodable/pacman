@@ -49,6 +49,7 @@ class HighscoreTable:
         path: str | Path,
         limit: int = MAX_ENTRIES,
     ) -> None:
+        """Load the high-score table from the given JSON file."""
         if limit <= 0:
             raise ValueError("High-score limit must be positive.")
 

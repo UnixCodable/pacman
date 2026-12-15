@@ -10,7 +10,10 @@ from ..buttons import MenuButton
 
 
 class Menu(View):
+    """Display the main menu and its navigation buttons."""
+
     def __init__(self, surface: pg.Surface):
+        """Create the menu view, footer, and menu music."""
 
         super().__init__(surface)
 
@@ -19,6 +22,7 @@ class Menu(View):
         self._sound.set_volume(InterfaceSettings().sound / 10)
 
     def _animated_background(self) -> Generator[None, None, None]:
+        """Draw the scrolling background and central frame."""
 
         frame_size = self._scale.size(40, 70)
         frame_pos = (self._surface.get_width() / 2 - frame_size[0] / 2,
@@ -55,6 +59,7 @@ class Menu(View):
             yield
 
     def _get_events(self) -> None:
+        """Handle menu navigation and quit events."""
         for event in pg.event.get(exclude=(pg.KEYUP, pg.MOUSEBUTTONUP)):
             if event.type == pg.QUIT:
                 pg.event.post(pg.event.Event(ViewAction.EXIT.value))
@@ -73,6 +78,7 @@ class Menu(View):
                 self._running = False
 
     def _update_buttons(self) -> None:
+        """Create the main menu buttons."""
         width = self._surface.get_width()
         height = self._surface.get_height() * 0.75
 
@@ -116,6 +122,7 @@ class Menu(View):
             ViewAction.EXIT)
 
     def run(self) -> None:
+        """Run the main menu loop until an action is chosen."""
 
         pg.mixer.Channel(2).play(self._sound, loops=10000)
         background = self._animated_background()

@@ -54,6 +54,7 @@ class Window:
         """Play the intro and run the main application loop."""
         self._intro.run()
         self._get_events()
-        self._menu.run()
+        if self._running:
+            self._menu.run()
         while self._running:
             self._get_events()

@@ -592,7 +592,6 @@ class Game(View):
                     break
                 if state == GameState.GAME_OVER:
                     Final(self._surface, self._session, False).run()
-                    pg.event.post(pg.event.Event(ViewAction.MENU.value))
                     self._running = False
                     break
                 if state == GameState.VICTORY:

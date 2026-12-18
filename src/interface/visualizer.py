@@ -12,9 +12,10 @@ pg.display.set_caption("Pacman: 44 years later")
 class Window:
     """Own the application window and switch between views."""
 
-    def __init__(self) -> None:
+    def __init__(self, config_path: str = "config.json") -> None:
         """Initialise the display, intro cinematic, and menu."""
         InterfaceSettings.load()
+        self._config_path = config_path
 
         if InterfaceSettings().fullscreen:
             self._surface = pg.display.set_mode(
@@ -40,7 +41,7 @@ class Window:
                 self._menu = Menu(self._surface)
                 self._menu.run()
             if event.type == ViewAction.GAME.value:
-                self._game = Game(self._surface)
+                self._game = Game(self._surface, self._config_path)
                 self._game.run()
             if event.type == ViewAction.MENU.value:
                 self._menu = Menu(self._surface)

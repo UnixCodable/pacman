@@ -1,19 +1,20 @@
 PYTHON ?= python3
 MAIN ?= pac-man.py
 CONFIG ?= config.json
-MAZE_WHEEL := mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
 
-.PHONY: install run debug clean lint lint-strict
+.PHONY: install run debug package clean lint lint-strict
 
 install:
 	uv sync
-	pip install "$(MAZE_WHEEL)"
 
 run:
 	uv run $(PYTHON) "$(MAIN)" "$(CONFIG)"
 
 debug:
 	$(PYTHON) -m pdb "$(MAIN)" "$(CONFIG)"
+
+package:
+	uv run python package.py
 
 clean:
 	find . -type d \( -name '__pycache__' -o -name '.mypy_cache' -o -name '.pytest_cache' \) -prune -exec rm -rf {} +

@@ -41,7 +41,6 @@ This runs `uv sync` and installs the bundled `mazegenerator` wheel. The manual e
 
 ```sh
 uv sync
-pip install mazegenerator-00001/mazegenerator-2.1.0-py3-none-any.whl
 ```
 
 ### Execution
@@ -69,6 +68,7 @@ The current UI loads the configuration from `config.json` in the repository root
 | `make install` | Install project dependencies and the local `mazegenerator` wheel. |
 | `make run` | Launch the game with `config.json`. |
 | `make debug` | Launch the game under `pdb`. |
+| `make package` | Build a standalone game folder and platform-specific itch.io ZIP with PyInstaller. |
 | `make clean` | Remove Python caches and test/type-check caches. |
 | `make lint` | Run `flake8` and `mypy` with the required non-strict flags. |
 | `make lint-strict` | Run `flake8` and `mypy --strict`. |
@@ -93,6 +93,29 @@ The current UI loads the configuration from `config.json` in the repository root
 | Settings | `<` / `>` and `Apply` | Change resolution, fullscreen, sound, and cinematics |
 
 Cheat keys work only while cheat mode is enabled from the pause menu. A run that uses cheat mode is excluded from the leaderboard.
+
+## Packaging for itch.io
+
+Install the project dependencies, including the packaging tool:
+
+```sh
+make install
+make package
+```
+
+The root-level `pacman.spec` is the PyInstaller build specification, and
+`package.py` runs it and creates an upload-ready ZIP in `dist/`. The build
+includes the default `config.json` and the game's assets. Extract the ZIP and
+launch `Pacman` (`Pacman.exe` on Windows). The executable also accepts an
+optional configuration file path. Highscores and interface settings are saved
+beside the game.
+
+Build on the operating system you intend to distribute for; PyInstaller does
+not cross-compile between Windows, macOS, and Linux. Test the extracted ZIP on a
+machine without the development environment, then upload the matching
+`Pacman-<platform>-<architecture>.zip` to itch.io as a downloadable build.
+The ZIP is generated output and is not committed; the source, spec, and build
+script are in the repository so the package can be regenerated.
 
 ## Configuration
 

@@ -21,13 +21,17 @@ from ...ghost import FRIGHTENED_SLOWDOWN
 class Game(View):
     """Render and control the main gameplay view."""
 
-    def __init__(self, surface: pg.Surface):
+    def __init__(
+        self,
+        surface: pg.Surface,
+        config_path: str = "config.json",
+    ) -> None:
         """Create the game view with a config and session."""
 
         super().__init__(surface)
 
         self._running = True
-        self._config = ConfigParser().load_config("config.json")
+        self._config = ConfigParser().load_config(config_path)
         self._session = GameSession(self._config)
         self._accumulated = 0
         self._sound = pg.mixer.Sound("src/interface/assets/sounds/game.mp3")

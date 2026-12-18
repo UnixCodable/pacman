@@ -34,3 +34,4 @@ lint-strict:
 	python3 -m flake8 package.py
 	python3 -m mypy src/ --strict
 	python3 -m mypy pac-man.py --strict
+	python3 -m mypy package.py --strict

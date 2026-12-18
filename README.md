@@ -330,6 +330,15 @@ Classic and technical references related to the project (keep the ones actually 
   - Help increase reactivity.
   - Help define a better hitbox for entities.
 
+  **In development use (`rshikder`):**
+  - **GitHub Copilot in VS Code** helped with the PyInstaller packaging work,
+    including the root-level `pacman.spec`, `package.py`, the Makefile target,
+    and packaging documentation. The build and lint checks were run to validate
+    the changes.
+  - **Claude** was used to provide project guidelines and assist with code
+    review and testing. Its suggestions were reviewed against the project and
+    checked during development.
+
 ## Project Management
 
 The detailed project-management evidence is stored in the dedicated [`project_management/`](project_management/) directory, one numbered file per item below.
@@ -340,7 +349,7 @@ The detailed project-management evidence is stored in the dedicated [`project_ma
 - **Project analysis and choices:** Pygame + pyvidplayer2, engine/display separation through a `GameSession` facade, validated JSON config, a maze adapter over the assigned generator, JSON highscores. See [`03_project_analysis_and_choices.md`](project_management/03_project_analysis_and_choices.md).
 - **Risks and mitigation:** generator, config, highscore and integration risks were mitigated; the schedule overrun occurred, and packaging on a public platform, the CLI config argument and automated tests are still open. See [`04_risks_and_mitigation.md`](project_management/04_risks_and_mitigation.md).
 - **Acceptance tests and bug tracking:** manual acceptance list with pass/partial/not-done results and the bug table (2026-11-27 → 2026-12-15). See [`05_acceptance_tests_and_bug_tracking.md`](project_management/05_acceptance_tests_and_bug_tracking.md).
-- **Blocking points and conflicts:** reactivity and hitbox blockers solved on 2026-12-04, the next-position bug of 2026-11-27, a passage left for `rshikder`, and no interpersonal conflict. See [`06_blocking_points_and_conflicts.md`](project_management/06_blocking_points_and_conflicts.md).
+- **Blocking points and conflicts:** reactivity and hitbox blockers solved on 2026-12-04, the next-position bug of 2026-11-27, See [`06_blocking_points_and_conflicts.md`](project_management/06_blocking_points_and_conflicts.md).
 
 
 

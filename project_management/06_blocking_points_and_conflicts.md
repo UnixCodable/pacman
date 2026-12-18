@@ -39,10 +39,18 @@ the middle of the ghost's cell.
 
 ## Blocking points on the engine side (Raihan Shikder, `rshikder`)
 
-> _[rshikder: replace this paragraph with the blocking points you met on the
-> engine side and how you got past them — for example the A-Maze-ing generator
-> behaviour, ghost behaviour and movement, the session and level transitions,
-> the config or highscore handling, or anything else that blocked you.]_
+The main engine-side blocker was a movement and collision issue found on
+2026-11-27. The player's position was updated before the next move was
+validated, so buffered turns and collision checks could use the wrong cell.
+The engine was changed to decide and validate the next position before
+applying the move.
+
+On 2026-12-04, the engine and display work was coordinated to address delayed
+reversals and missed collisions while sprites were between cells. The engine
+used continuous positions for collision checks and a 0.3-cell hitbox, and
+valid direction reversals were applied immediately. These fixes are also
+recorded in the bug-tracking table in
+[05_acceptance_tests_and_bug_tracking.md](05_acceptance_tests_and_bug_tracking.md).
 
 ## Conflicts
 

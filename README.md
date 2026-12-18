@@ -296,27 +296,28 @@ Classic and technical references related to the project (keep the ones actually 
 
 <!-- TODO(team): confirm this declaration, add/remove tools and tasks, and make sure it matches the AI-use rules in the subject. -->
 
-- **Tool(s) used:** Cline (AI coding assistant) for repository maintenance tasks.
-- **Tasks and parts of the project:**
-  - adding/checking PEP 257 docstrings across classes and functions in `src/`;
+- **Repository maintenance tasks:** Cline (AI coding assistant) was used with file editor (act mode). This include:
   - resolving `flake8` and `mypy` issues;
+  - added missing docstrings to match the project's requirements.
   - auditing asset references under `src/interface/assets/` and removing unused files while preserving dynamically indexed asset sets;
   - drafting and structuring this README.
-- **Review and validation:** AI-generated changes were checked with `flake8`, the project `mypy` lint profile, `compileall`, and manual review before being kept. The team remains responsible for the final code and must be able to explain and justify every part of it.
+  - drafting a project_management folder.
+
+  **In development use (lbordana) :** Cline was used in plan (no file edition) mode for two things :
+  - Help increase reactivity.
+  - Help define a better hitbox for entities.
 
 ## Project Management
 
-The detailed project-management evidence is stored in the dedicated [`project_management/`](project_management/) directory.
+The detailed project-management evidence is stored in the dedicated [`project_management/`](project_management/) directory, one numbered file per item below.
 
-<!-- TODO(team): create/populate the management directory (or update the link above to its real path) and replace the bracketed answers below with the actual project-management facts. -->
-
-- **Approach and tools:** [Answer here: the management approach and tools used, e.g. Kanban, GitHub Projects, Notion, shared task list...]
-- **Team organization and decisions:** [Answer here: who did what, how decisions were made, and how issues were handled.]
-- **Timeline and progress tracking:** [Answer here: link to the timeline/Gantt/Kanban and summarise actual progress compared with the plan.]
-- **Project analysis and choices:** [Answer here: key project analysis, technical choices, and trade-offs.]
-- **Risks and mitigation:** [Answer here: identified risks and how they were mitigated.]
-- **Acceptance tests and bug tracking:** [Answer here: features tested, bugs found, and fixes applied.]
-- **Blocking points and conflicts:** [Answer here: summary of any blocking points, conflicts, and their resolution.]
+- **Approach and tools:** git only — no external board or notes tool; the team agreed on an engine/display split (engine first, display added on top of it), with `guidelines_ui.md` as the contract and commit messages as the task log. See [`00_approach_and_tools.md`](project_management/00_approach_and_tools.md).
+- **Team organization and decisions:** Raihan Shikder (`rshikder`) owns the engine, Lucas Bordanave (`lbordana`) the graphical display; boundary decisions were written in `guidelines_ui.md` and issues fixed in `fix:` commits. See [`01_team_organization_and_decisions.md`](project_management/01_team_organization_and_decisions.md).
+- **Timeline and progress tracking:** about one month of work was planned and about two months (2026-10-22 → 2026-12-15) were needed because of rest periods; the engine-first order was followed. See [`02_timeline_and_progress.md`](project_management/02_timeline_and_progress.md).
+- **Project analysis and choices:** Pygame + pyvidplayer2, engine/display separation through a `GameSession` facade, validated JSON config, a maze adapter over the assigned generator, JSON highscores. See [`03_project_analysis_and_choices.md`](project_management/03_project_analysis_and_choices.md).
+- **Risks and mitigation:** generator, config, highscore and integration risks were mitigated; the schedule overrun occurred, and packaging on a public platform, the CLI config argument and automated tests are still open. See [`04_risks_and_mitigation.md`](project_management/04_risks_and_mitigation.md).
+- **Acceptance tests and bug tracking:** manual acceptance list with pass/partial/not-done results and the bug table (2026-11-27 → 2026-12-15). See [`05_acceptance_tests_and_bug_tracking.md`](project_management/05_acceptance_tests_and_bug_tracking.md).
+- **Blocking points and conflicts:** reactivity and hitbox blockers solved on 2026-12-04, the next-position bug of 2026-11-27, a passage left for `rshikder`, and no interpersonal conflict. See [`06_blocking_points_and_conflicts.md`](project_management/06_blocking_points_and_conflicts.md).
 
 
 

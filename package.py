@@ -14,7 +14,7 @@ SPEC = ROOT / "pacman.spec"
 PACKAGE_README = """\
 PAC-MAN: GHOSTS! MORE GHOSTS!
 
-Run Pacman (Pacman.exe on Windows) to start the game.
+To run on linux : unpack zip, launch CLI and run at project root : ./Pacman
 Controls: arrow keys move; Escape pauses or resumes.
 
 To use a different game configuration, edit config.json before starting,

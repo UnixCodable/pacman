@@ -21,15 +21,16 @@ clean:
 	find . -type f \( -name '*.pyc' -o -name '*.pyo' \) -delete
 
 lint:
-	flake8 src/
-	flake8 pac-man.py
-	flake8 package.py
-	mypy src/ --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
-	mypy pac-man.py --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
-	mypy package.py --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	python3 -m flake8 src/
+	python3 -m flake8 pac-man.py
+	python3 -m flake8 package.py
+	python3 -m mypy src/ --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	python3 -m mypy pac-man.py --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	python3 -m mypy package.py --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	flake8 src/
-	flake8 pac-man.py
-	mypy src/ --strict
-	mypy pac-man.py --strict
+	python3 -m flake8 src/
+	python3 -m flake8 pac-man.py
+	python3 -m flake8 package.py
+	python3 -m mypy src/ --strict
+	python3 -m mypy pac-man.py --strict

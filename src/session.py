@@ -5,7 +5,7 @@ import random
 from typing import Callable
 
 from src.cheats import Cheats, Cheat
-from src.config import Config, MAX_LEVELS
+from src.config import Config
 from src.game import Game, GameState
 from src.maze import Direction, Maze
 from src.maze_loader import MazeGeneration, MazeGenerationError
@@ -48,17 +48,6 @@ class GameSession:
         rng: random.Random | None = None,
     ) -> None:
         """Validate the config and create the first level."""
-        if not config.levels:
-            raise ValueError(
-                "A game session must contain at least one level."
-            )
-
-        if len(config.levels) > MAX_LEVELS:
-            raise ValueError(
-                f"A game session cannot have more than "
-                f"{MAX_LEVELS} levels."
-            )
-
         self.config = config
         self.rng = rng if rng is not None else random.Random()
         self._maze_factory = maze_factory

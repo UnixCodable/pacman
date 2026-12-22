@@ -13,7 +13,7 @@ from ..buttons import MenuButton
 from ...game import GameState
 from ...cheats import Cheat
 from ...session import GameSession
-from ...config import ConfigParser, InterfaceSettings
+from ...config import Config, InterfaceSettings
 from ...maze import Direction
 from ...ghost import FRIGHTENED_SLOWDOWN
 
@@ -24,14 +24,14 @@ class Game(View):
     def __init__(
         self,
         surface: pg.Surface,
-        config_path: str = "config.json",
+        config: Config,
     ) -> None:
         """Create the game view with a config and session."""
 
         super().__init__(surface)
 
         self._running = True
-        self._config = ConfigParser().load_config(config_path)
+        self._config = config
         self._session = GameSession(self._config)
         self._accumulated = 0
         self._sound = pg.mixer.Sound("src/interface/assets/sounds/game.mp3")

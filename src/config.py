@@ -7,13 +7,13 @@ from typing import Any
 
 logger = logging.getLogger(__name__)
 
-MAX_LEVELS = 10
+MIN_LEVELS = 10
 
 DEFAULT_WIDTH = 15
 DEFAULT_HEIGHT = 15
 DEFAULT_GHOST_SPEED = 1.0
 DEFAULT_LEVEL_MAX_TIME = 90
-DEFAULT_GHOST_COUNT = 2
+DEFAULT_GHOST_COUNT = 4
 
 MIN_SIZE = 5
 MAX_SIZE = 50
@@ -73,7 +73,7 @@ class ConfigParser:
             points_per_ghost=self.get_int(
                 data, "points_per_ghost", 200, 0, 1_000_000
             ),
-            seed=self.get_int(data, "seed", 42, 1, 2**31 - 1),
+            seed=self.get_int(data, "seed", 42, 0, 2**31 - 1),
         )
 
     def strip_comment(self, text: str) -> str:
@@ -248,20 +248,25 @@ class ConfigParser:
         self,
         data: dict[str, Any],
     ) -> list[LevelConfig]:
-        """Parse between one and ten level configurations."""
+        """Parse at least the required minimum of level configurations."""
         raw = data.get("levels")
 
         if not isinstance(raw, list) or not raw:
             logger.warning(
-                "'levels' missing or invalid, using one default level"
+                "'levels' missing or invalid, using %d default levels",
+                MIN_LEVELS,
             )
-            raw = [{}]
-
-        if len(raw) > MAX_LEVELS:
-            raise ConfigError(
-                f"a maximum of {MAX_LEVELS} levels is allowed; "
-                f"received {len(raw)}"
+            raw = [{} for _ in range(MIN_LEVELS)]
+        elif len(raw) < MIN_LEVELS:
+            missing_levels = MIN_LEVELS - len(raw)
+            logger.warning(
+                "received %d levels; adding %d default levels to meet "
+                "the minimum of %d",
+                len(raw),
+                missing_levels,
+                MIN_LEVELS,
             )
+            raw = raw + [{} for _ in range(missing_levels)]
 
         result: list[LevelConfig] = []
 

@@ -37,7 +37,7 @@ files (`src/game.py`, `src/ghost.py`, `src/maze.py`, `src/config.py`,
 |---|---|---|
 | Pygame + pyvidplayer2 as the graphics/audio stack | Lucas | Chosen when the first assets were integrated (2026-10-27); engine stayed display-independent |
 | Engine/display split and `GameSession` facade | Raihan, with Lucas consuming it | Written in `guidelines_ui.md`; enforced by imports (`src/interface/views/game.py` only builds a `ConfigParser` and a `GameSession`) |
-| Config defaults and clamping ranges | Raihan | Encoded in `src/config.py` (`MIN_SIZE = 5`, `MAX_SIZE = 50`, `MAX_LEVELS = 10`, …) and documented in the README |
+| Config defaults and clamping ranges | Raihan | Encoded in `src/config.py` (`MIN_SIZE = 5`, `MAX_SIZE = 50`, `MIN_LEVELS = 10`, …) and documented in the README |
 | Highscore format and atomic save | Raihan | `HighscoreTable` with `tempfile.NamedTemporaryFile` + `os.replace` |
 | Display preferences kept in `interface_settings.json` | Lucas | Implemented in `InterfaceSettings` (`src/config.py`) and wired to the settings view on 2026-12-14 |
 

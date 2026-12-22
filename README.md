@@ -123,7 +123,7 @@ script are in the repository so the package can be regenerated.
 
 The game is configured by a JSON file passed at launch (`config.json` in the repository root). `ConfigParser` extends standard JSON with **whole-line comments**: lines whose first non-whitespace characters are `#` or `//` are ignored. Standard JSON rules apply elsewhere (no trailing commas or inline comments).
 
-Unknown keys are ignored. Missing, wrongly typed, or out-of-range values fall back to safe defaults and log a warning. A missing/unreadable file, invalid JSON, a non-object top level, or more than `10` levels raises a clean `ConfigError`.
+Unknown keys are ignored. Missing, wrongly typed, or out-of-range values fall back to safe defaults and log a warning. A missing/unreadable file, invalid JSON, or a non-object top level raises a clean `ConfigError`.
 
 #### Top-level keys and defaults
 
@@ -135,7 +135,7 @@ Unknown keys are ignored. Missing, wrongly typed, or out-of-range values fall ba
 | `points_per_pacgum` | Integer, `0` to `1,000,000` | `10` | Points awarded for a normal pacgum. |
 | `points_per_super_pacgum` | Integer, `0` to `1,000,000` | `50` | Points awarded for a super-pacgum. |
 | `points_per_ghost` | Integer, `0` to `1,000,000` | `200` | Points awarded for eating an edible ghost. |
-| `levels` | Array of `1` to `10` objects | One default level (`[{}]`) | Level definitions, from first to last. |
+| `levels` | Array of at least `10` objects | Ten default levels | Level definitions, from first to last. Short or missing arrays are padded with default levels; there is no maximum. |
 
 #### Per-level keys and defaults
 
@@ -147,7 +147,7 @@ Unknown keys are ignored. Missing, wrongly typed, or out-of-range values fall ba
 | `level_max_time` | Integer, `5` to `3600` | `90` | Time limit for the level in seconds. |
 | `ghost_count` | Integer, `1` to `10` | `2` | Number of ghosts for the level. The generated maze exposes 8 ghost start positions (four corners plus four edge midpoints), so usable values are `1`–`8`. |
 
-If `levels` is missing, empty, or not an array, one level with all defaults is created. If a level entry is not an object, that entry is replaced by default settings. If more than 10 levels are supplied, loading stops with `ConfigError`.
+If `levels` is missing, empty, or not an array, ten default levels are created. If fewer than ten levels are supplied, default levels are appended to reach the required minimum. If a level entry is not an object, that entry is replaced by default settings. Any number of levels above ten is accepted.
 
 Example:
 

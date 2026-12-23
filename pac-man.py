@@ -39,7 +39,7 @@ def main() -> None:
 
     except (ConfigError, OSError, pg.error) as error:
         logger.error("%s", error)
-        raise SystemExit(1) from None
+        sys.exit(1)
 
 
 if __name__ == "__main__":
